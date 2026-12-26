@@ -470,7 +470,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <p>24 幅内置素材，256 × 192，浮点亮度叠加，自动多频，仅陷波。增益为处理前后的亮度 PSNR 平均差（dB），改善数按差值大于零计。下表是固定测试结果，与当前图片的评分分开。</p>
 <table><thead><tr><th scope="col">波形</th><th>幅度 43<br>增益</th><th>改善数</th><th>幅度 25<br>增益</th><th>改善数</th></tr></thead>
 <tbody><tr><th scope='row'>整数单频</th><td>+39.54</td><td>24/24</td><td>+34.00</td><td>23/24</td></tr><tr><th scope='row'>半格偏移</th><td>+39.59</td><td>24/24</td><td>+33.97</td><td>23/24</td></tr><tr><th scope='row'>双频交叉</th><td>+36.35</td><td>24/24</td><td>+30.14</td><td>24/24</td></tr><tr><th scope='row'>振幅变化</th><td>+11.44</td><td>23/24</td><td>+9.81</td><td>19/24</td></tr><tr><th scope='row'>同心圆波</th><td>-0.06</td><td>0/24</td><td>-0.15</td><td>0/24</td></tr><tr><th scope='row'>倾斜椭圆波</th><td>-0.07</td><td>0/24</td><td>-0.14</td><td>0/24</td></tr><tr><th scope='row'>采样函数 Sa</th><td>-0.25</td><td>0/24</td><td>-0.42</td><td>0/24</td></tr><tr><th scope='row'>采样混叠</th><td>+39.16</td><td>24/24</td><td>+34.61</td><td>24/24</td></tr><tr><th scope='row'>线性扫频</th><td>+0.09</td><td>18/24</td><td>-0.11</td><td>3/24</td></tr><tr><th scope='row'>方波条纹</th><td>+4.25</td><td>17/24</td><td>+6.44</td><td>18/24</td></tr><tr><th scope='row'>三角波条纹</th><td>+17.39</td><td>24/24</td><td>+16.51</td><td>22/24</td></tr><tr><th scope='row'>局部条纹</th><td>-0.18</td><td>2/24</td><td>-0.47</td><td>0/24</td></tr><tr><th scope='row'>双源圆波</th><td>-0.12</td><td>1/24</td><td>-0.25</td><td>0/24</td></tr><tr><th scope='row'>弯曲条纹</th><td>+2.31</td><td>22/24</td><td>+0.67</td><td>14/24</td></tr></tbody></table>
-<p>若先将输入截至 0–255 并取整，幅度 43 的单频平均增益降至 18.46 dB。采样函数取 Sa(t) = sin(t)/t，采样混叠只模拟超出奈奎斯特频率的单一正弦折叠成的条纹。无干扰时，24 幅素材中有 1 幅彩色织物被误处理。请查看“抑制分量”，核对是否误删真实纹理。</p></details></div><div class="inset">
+<p>若先将亮度限制在 0–255 并取整，幅度 43 的单频平均增益降至 18.46 dB。采样函数取 Sa(t) = sin(t)/t，采样混叠只模拟超出奈奎斯特频率的单一正弦折叠成的条纹。无干扰时，24 幅素材中有 1 幅彩色织物被误处理。请查看“抑制分量”，核对是否误删真实纹理。</p></details></div><div class="inset">
 <div class="headline"><h1>三图对比</h1><section class="status" role="status" aria-live="polite"><b id="state">示例 · 加载中</b><span id="elapsed"></span></section>
 <div class="tools"><a href="#settings" class="tune"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9m4 0h5M3 18h4m4 0h10M12 4h4v4h-4zM7 16h4v4H7z"/></svg>调参</a>
 <button id="color" title="切换彩色与灰度，导出采用相同色彩模式" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18q3 0 2-3t3-3q5 0 4-5a9 9 0 0 0-9-7M7 12h.4M10 8h.4M15 8h.4"/></svg><span>彩色</span></button>
@@ -2650,8 +2650,9 @@ function range(parent, title, value, min, max, step, change) {
 // mount 接受一个异步任务函数。此处不导入算法，也不提供生产环境任务分发器。
 function mount(root, execute, sourceNames, options = {}) {
   const $ = id => root.querySelector('#' + id);
-  let cfg = globalThis.location?.search?.includes('demo=notch')?
-    settings({method:'notch',mode:'single',source:'kod23',layers:[{type:'periodic',value:43}],residual:0}):settings(),
+  const demo=new URLSearchParams(globalThis.location?.search);
+  let cfg = demo.get('demo')==='notch'?
+    settings({method:'notch',mode:'single',source:'kod23',pattern:Math.max(0,Array.from($('pattern').options).findIndex(o=>o.value===demo.get('wave'))),layers:[{type:'periodic',value:43}],residual:0}):settings(),
     file = null,
     delay,
     play,
