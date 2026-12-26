@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08786e">
-<!-- E40 • Content-conditioned residuals and error preview. -->
+<!-- Content-conditioned residuals and error preview. -->
 <script>
 // Pages 无法直接配置隔离响应头。首次安装后只在尚未操作的页面切换一次。
 if ('serviceWorker' in navigator && location.protocol !== 'file:' && window === top) {
@@ -486,12 +486,12 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 </section>
 <div class="summary"><span id="context"></span><span id="delta"></span><button id="saveTrio" disabled>导出三图</button></div><div id="notchNote" role="status" hidden></div>
 <details id="pl35">
-<summary>超分辨率 · 高清导出 <span>PhaseLab E40 · 固定 4 亿像素</span></summary>
+<summary>超分辨率 · 高清导出 <span>PhaseLab · 固定 4 亿像素</span></summary>
 <div class="hdControls">
 <label>图像来源<select id="hdSource"><option value="native" disabled>上传原文件</option><option value="result" selected>当前修复图</option><option value="original">对比区原图</option><option value="repair">观测图 + 椒盐修复</option><option value="multi">本机连拍 · 2–8 张</option></select></label>
 <label id="hdUpload" class="upload" hidden>选择连拍<input type="file" id="hdFiles" multiple accept="image/png,image/jpeg,image/webp"></label>
 <label id="hdFrame" hidden>构图<select id="hdFit"><option value="crop">居中裁切 · 4∶3</option><option value="full">保留原比例</option></select></label>
-<label>算法<select id="hdModel"><option value="E40" selected>E40 · 保真重建</option><option value="E40G">E40 · 生成纹理</option><option value="E39">E39 · 单图自学习</option><option value="E37">E37 · 自适应重建</option><option value="E38">E38 · 方向模糊与降噪</option><option value="E36">E36 · 旧版对照</option><option value="E34">E34 · 多尺度重建</option><option value="E32">E32 · 连续坐标</option><option value="E33">E33 · 孤立亮点</option><option value="E35" disabled>E38 · 连拍融合</option></select></label>
+<label>算法<select id="hdModel"><option value="E40" selected>保真重建</option><option value="E40G">生成纹理</option><option value="E39">单图自学习</option><option value="E37">自适应重建</option><option value="E38">方向模糊与降噪</option><option value="E36">旧版对照</option><option value="E34">多尺度重建</option><option value="E32">连续坐标</option><option value="E33">孤立亮点</option><option value="E35" disabled>连拍融合</option></select></label>
 <label id="contentLabel">内容<select id="content40"><option value="-1">自动估计</option><option value="0">建筑</option><option value="1">毛发</option><option value="2">植物</option><option value="3">文字标牌</option></select></label>
 <label id="riskLabel"><input type="checkbox" id="risk40">预览风险图</label>
 <label id="hdProtect" hidden><input type="checkbox" id="hdGuard" checked>保护短线</label>
@@ -2986,13 +2986,13 @@ const hdUpdate=(()=>{
    src.value==='repair'?'对当前观测图执行 RGB 椒盐修复，极小黑白细节也可能被消除。':
    src.value==='result'?'使用三图对比最后一步的修复图，沿用上方尺寸与彩色或灰度选择。':'使用三图对比中的原图，跳过加噪与修复。';
   if(model.value.startsWith('E40'))tip+=' 依局部纹理估计内容，也可手动选类。风险图标记基础重建可能出错的位置，仅影响预览。'+(model.value==='E40G'?' 生成纹理含推测，标牌和建筑手动模式停用随机纹理。':' 保真模式关闭随机纹理。');
-  if(model.value==='E39')tip+=' E39 用本图的缩小副本学习纹理，分区验证后修正，按估计的清晰输入校验回采。';
-  if(model.value==='E38')tip+=' E38 先估计模糊方向和噪声，再用 E37 重建。清晰照片建议同时比较 E37。';
+  if(model.value==='E39')tip+=' 从本图的缩小副本学习纹理，分区验证后修正，按估计的清晰输入校验回采。';
+  if(model.value==='E38')tip+=' 先估计模糊方向和噪声，再作自适应重建。清晰照片可与自适应重建直接比较。';
   if(dots)tip+=' 仅适用于平坦背景上的亮点。建议开启短线保护。';
   if(multi&&album)tip+=' 已读入 '+album.frames.length+' 张，首帧为 '+album.name+'。';
   $('hdTip').textContent=tip+' 上方评分仅适用于三图对比。';
   if(!w)message(multi?'请先选择连拍图片。':'等待上方复原完成。');
-  if(dots&&w*h>262144){message('亮点拟合限小图，请切换 E37 或选用宽度 512 以内的对比图。');w=h=0}
+  if(dots&&w*h>262144){message('亮点拟合限小图，请切换到自适应重建或选用宽度 512 以内的对比图。');w=h=0}
   dimensions();lock(false)
  }
  function dimensions(){
@@ -3011,13 +3011,14 @@ const hdUpdate=(()=>{
   const m39=model.value==='E39'||m40;if(m39)anchors.push(384,512,768,1024);
   const upper=anchors.findIndex(n=>n>=scale);
   let profile='';
-  if(current&&src.value==='multi'&&w)profile=' 将按配准后的有效分辨率匹配 E37 权重。';
+  if(current&&src.value==='multi'&&w)profile=' 将按配准后的有效分辨率匹配自适应重建权重。';
   else if(current&&w&&scale>1&&+gain.value){
    const dec=v=>Number(v.toFixed(2))+'×';
-   profile=upper<0?' 超出 256× 训练范围，结果属于外推。':upper===0||anchors[upper]===scale?' E37 · '+dec(anchors[upper])+' 训练档。':' E37 · 在 '+dec(anchors[upper-1])+' 和 '+dec(anchors[upper])+' 之间按倍率插值。';
+   profile=upper<0?' 超出 256× 训练范围，结果属于外推。':upper===0||anchors[upper]===scale?' '+dec(anchors[upper])+' 训练档。':' 在 '+dec(anchors[upper-1])+' 和 '+dec(anchors[upper])+' 之间按倍率插值。';
    if(m39){
-    profile=upper<0?' 超出 1024× 训练范围，结果属于外推。':profile.replace('E37','E39');
-    if(m40){profile=profile.replace('E39','E40');if(scale>128)profile+=' 超过 128× 的风险图验证样本不足。'}if(scale>256)profile+=' 高倍率档包含合成场景，细小文字、人脸等不可据此确认。'
+    if(upper<0)profile=' 超出 1024× 训练范围，结果属于外推。';
+    if(m40&&scale>128)profile+=' 超过 128× 的风险图验证样本不足。';
+    if(scale>256)profile+=' 高倍率档包含合成场景，细小文字、人脸等不可据此确认。'
    }
   }else if(model.value==='E36'&&scale>32)profile=' 旧版对照使用 32× 权重。';
 
@@ -3091,13 +3092,13 @@ const hdUpdate=(()=>{
     if(o.act==='preview'&&o.id===req){
      put($('hdA'),o.a,o.rw,o.rh);put($('hdB'),o.b,o.rw,o.rh);
      $('hdLeft').textContent=src.value==='multi'?'首帧 · 双三次插值':'输入 · 双三次插值';
-     $('hdRight').textContent=(src.value==='multi'?'E38 连拍':model.value)+' · '+o.rw+' × '+o.rh+' 输出像素';
+     $('hdRight').textContent=model.selectedOptions[0].text+' · '+o.rw+' × '+o.rh+' 输出像素';
      if(!busy)message((o.report||'')+info||'点选缩略图查看局部细节。')
     }
     if(o.act==='progress')message(o.value===100?'正在完成文件写入…':'编码中 '+o.value+'% · '+o.rows+' / '+o.total+' 行');
     if(o.act==='file'){
      if(o.saved){lock(false);message(info+' PNG 已写入本机。');return}
-     const link=document.createElement('a');link.download='PhaseLab_'+(src.value==='multi'?'E38_burst':model.value)+'_'+ow+'x'+oh+'.png';
+     const link=document.createElement('a');link.download='PhaseLab_'+model.selectedOptions[0].text+'_'+ow+'x'+oh+'.png';
      link.href=URL.createObjectURL(o.data);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
      lock(false);message(info+' PNG 已生成。')
     }
@@ -3144,7 +3145,7 @@ const hdUpdate=(()=>{
   lock(true);message('请选择保存位置…');
   try{
    const handle=await window.showSaveFilePicker({
-    suggestedName:'PhaseLab_'+(src.value==='multi'?'E38_burst':model.value)+'_'+ow+'x'+oh+'.png',
+    suggestedName:'PhaseLab_'+model.selectedOptions[0].text+'_'+ow+'x'+oh+'.png',
     types:[{description:'PNG 图片',accept:{'image/png':['.png']}}]
    });
    if(id!==stamp)return;
