@@ -3488,9 +3488,16 @@ const hdUpdate=(()=>{
     }));
   };
   $('seed').oninput = () => change(cfg, false);
-  $('source').onchange = e => update({
-    source: e.target.value
-  });
+  function processPhoto(){
+    initFrequency();
+    $('seed').value=String(cfg.seed);
+    update({source:'upload',method:'phase',mode:'single',layers:[],pattern:0,
+      kx:13,ky:7,notchMode:0,nonlocal:1,phase:55,bmSigma:0,bmFine:false});
+  }
+  $('source').onchange = e => {
+    if(e.target.value==='upload')processPhoto();
+    else update({source:e.target.value});
+  };
   for (const key of ['kx','ky']) $(key).oninput = () => change(cfg,false);
   $('file').onchange = async e => {
     const f=e.target.files[0];
@@ -3511,10 +3518,7 @@ const hdUpdate=(()=>{
       return;
     } finally { URL.revokeObjectURL(url); }
     fileSerial++;file=f;
-    initFrequency();
-    $('seed').value=String(cfg.seed);
-    update({source:'upload',method:'phase',mode:'single',layers:[],pattern:0,
-      kx:13,ky:7,notchMode:0,nonlocal:1,phase:55,bmSigma:0,bmFine:false});
+    processPhoto();
   };
   $('run').onclick = run;
   $('stop').onclick = () => {
