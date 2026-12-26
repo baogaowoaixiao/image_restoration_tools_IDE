@@ -176,8 +176,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .sourcerow{display:flex;align-items:center;gap:12px}
 .count{color:var(--muted);font-size:.82rem;font-weight:500;background:#eef3f5;border-radius:6px;padding:1px 6px}
 .sourcerow select{width:152px;height:36px}
-#source{margin-left:auto}
-.sourcerow .upload{height:36px;background:#e7f6f1;padding:0 13px;border-radius:8px;}
+.sourcerow .upload{margin-left:auto;height:36px;background:#e7f6f1;padding:0 13px;border-radius:8px;}
 #gallery{display:flex;position:relative;margin:8px -4px 0;gap:10px;padding:5px;overflow:auto;scrollbar-width:thin;scrollbar-color:#bfcdcf transparent;scroll-snap-type:x proximity}
 #gallery button{flex:1 0 58px;scroll-snap-align:center;aspect-ratio:1.28;min-height:0;position:relative;border-radius:7px}
 #gallery button[data-hd=true]:before{content:'HD';color:white;background:#0c262fbf;padding:1px 3px;border-radius:4px;font:bold 10px/1.3 Arial;position:absolute;left:2px;top:2px}
@@ -319,16 +318,12 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 #gallery{align-items:center}
 #gallery img{z-index:0}
 #gallery button[aria-pressed=true]:after{z-index:2}
-#sizes{display:flex;align-items:center;gap:5px}
-#sizes button{font-size:.85rem;line-height:1.25;font-weight:550;padding-inline:11px;min-height:35px;letter-spacing:.01em}
-#sizes button[aria-pressed=true]{background:#e6f7f1;border-color:#008577;color:#00685d}
 #saveTrio{margin-left:auto;color:var(--a);font-size:.85rem;min-height:33px}
 .summary{gap:18px;justify-content:flex-start}
 #delta{order:1}
 #saveTrio{order:2}
 #context{max-width:60%}
 #views{padding-top:15px;gap:15px}
-#sizes button:disabled{pointer-events:none}
 #source{width:151px}
 #gallery{padding-block:6px}
 #steps button,#gallery button{touch-action:manipulation}
@@ -336,8 +331,6 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 .sourcerow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px}
 .sourcerow h2{display:flex;gap:6px;font-size:.9rem}
 .sourcerow .upload{grid-column:3;grid-row:1}
-#sizes{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-#sizes button{font-size:13px;padding:0 3px}
 #source{width:100%;max-width:240px;margin-left:0}
 #gallery button{height:49px}
 #views{padding-top:10px;gap:10px}
@@ -348,7 +341,6 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 .sourcerow h2 svg{display:none}
 .sourcerow h2 .count{font-size:12px;padding-inline:4px}
 #gallery button{height:43px}
-#sizes button{min-height:32px}
 #gallery{margin-top:4px}
 .brand{gap:6px}
 .brand em{font-size:11px;padding:3px 5px}
@@ -361,7 +353,6 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 }
 @media(max-width:390px){
 .sourcerow{gap:6px}
-#sizes button{font-size:12px}
 #source{font-size:.76rem}
 #save svg{display:none}
 .brand{font-size:1.02rem;gap:4px}
@@ -371,7 +362,6 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 @media(max-width:345px){.brand svg{display:none}.sourcerow h2{font-size:.77rem}}
 #methods{grid-template-columns:repeat(6,minmax(0,1fr))}
 #methods button{min-width:0}
-#sizes button{padding:0 9px;font-variant-numeric:tabular-nums}
 #collection{display:flex;align-items:center;gap:6px;font:inherit;font-weight:inherit;border:0;padding:0;color:inherit;min-height:32px;background:none}
 #collection:after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid var(--a);border-width:0 1.6px 1.6px 0;margin:-3px 3px 0 2px}
 #collection[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
@@ -379,13 +369,10 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 #gallery[data-grid=true] button{height:auto;aspect-ratio:4/3;width:100%}
 #gallery[data-grid=true] button:after{content:attr(aria-label);display:block;position:absolute;inset:auto 0 0;width:auto;height:auto;border:0;border-radius:0;padding:9px 3px 4px;background:linear-gradient(transparent,rgba(4,24,30,.82));font-size:.78rem;color:white;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #gallery[data-grid=true] button[aria-pressed=true]:after{background:#006d60e8;padding-top:4px}
-#sizes{margin-left:auto}
 #demoBm{color:var(--a);border-color:#9dcfc5}
 @media(max-width:1120px){
 .sourcerow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 10px}
 .sourcerow .upload{grid-column:3;grid-row:1}
-#sizes{width:100%;grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-#sizes button{padding:0 1px;letter-spacing:0;white-space:normal}
 #methods button{font-size:.85rem;gap:4px}
 #gallery[data-grid=true]{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
@@ -393,18 +380,13 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 #methods{grid-template-columns:repeat(3,minmax(0,1fr));padding:2px 3px}
 #methods button{flex-direction:row;height:40px;font-size:clamp(.75rem,3.6vw,.89rem);gap:5px}
 #methods button svg,#methods button:first-child svg{width:16px;height:16px}
-#sizes button{font-size:clamp(.69rem,2.96vw,.82rem);line-height:1.14;min-height:36px;display:block}
 #gallery[data-grid=true]{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 #gallery[data-grid=true] button:after{font-size:.66rem}
 #collection{font-size:.83rem;gap:3px}
 }
-@media(max-width:546px){#sizes button span{display:block}#sizes button span:before{content:'× ';color:#68817d}#sizes button b{display:none}#sizes button{font-size:.78rem}}
 @media(max-width:360px){#methods button svg,#methods button:first-child svg{display:none}#collection .count{display:none}#gallery[data-grid=true]{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#sizes button b{font-weight:400}
 @media(min-width:976px) and (max-width:1120px){#source{margin-left:0}}
 @media(min-width:721px) and (max-width:880px){#methods button svg,#methods button:first-child svg{display:none}}
-#sizes button b{margin:0 .02em}
-@media(min-width:547px){#sizes button{gap:3px}}
 .observations{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #dce9e7;background:#f5fbf9;flex-wrap:wrap}
 .observations label{font-weight:650;font-size:.91rem;display:flex;align-items:center;gap:10px}
 .observations select{width:auto;color:#08695e;background-color:white}
@@ -463,7 +445,6 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <div class="sourcerow">
 <h2><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 17l6-6 5 5 3-3 4 4M15 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/></svg><button id="collection" aria-expanded="false" aria-controls="gallery" title="展开或收起全部素材">素材库 <span class="count">24</span></button></h2>
 <select aria-label="当前图源" id="source"><option>小熊猫 · HD</option></select>
-<div id="sizes" role="group" aria-label="分辨率"><button id="sz256" aria-label="256 × 192">256<b> × </b><span>192</span></button><button id="sz512" aria-pressed="true" aria-label="512 × 384">512<b> × </b><span>384</span></button><button id="sz1024" aria-label="1024 × 768">1024<b> × </b><span>768</span></button><button id="sz1440" aria-label="1440 × 1080">1440<b> × </b><span>1080</span></button><button id="sz2048" aria-label="2048 × 1536">2048<b> × </b><span>1536</span></button></div>
 <label class="upload"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>上传图片<input type="file" id="file" accept="image/*"></label></div>
 <div id="gallery" aria-label="图片素材"></div></section>
 <section class="panel compare">
@@ -472,7 +453,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <button data-m="fir"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M2 16c6 0 4-12 10-12s4 12 10 12"/></svg>窗函数</button><button data-m="wave"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12h4l3-8 5 16 3-12 3 4h4"/></svg>Haar 小波</button>
 <button data-m="bm" title="BM3D · 相似块协同去噪"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor"/></svg>BM3D</button>
 <button data-m="net"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17h12M5 15l6-9m2 0 6 9M12 11v6"/></svg>Restormer</button><button data-m="notch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 4-16 3 8h3M3 20h3m12 0h3"/></svg>频域陷波</button></div>
-<div class="observations"><label>观测方式<select id="observation"><option value="five">连续光学场</option><option value="single">单图加噪</option><option value="legacy">7.0 采样回放</option></select></label><span id="basis"></span></div><div id="quick" hidden>
+<div class="observations"><label>观测方式<select id="observation"><option value="five">连续光学场</option><option value="single">单图处理</option><option value="legacy">7.0 采样回放</option></select></label><span id="basis"></span></div><div id="quick" hidden>
 <strong>频域陷波</strong><button id="pure">纯条纹实验</button><button id="mixed">双频 + 高斯</button><button id="asIs">不加噪，处理原图</button><button id="denoise"></button></div><div class="inset">
 <div class="headline"><h1>三图对比</h1><section class="status" role="status" aria-live="polite"><b id="state">示例 · 加载中</b><span id="elapsed"></span></section>
 <div class="tools"><a href="#settings" class="tune"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9m4 0h5M3 18h4m4 0h10M12 4h4v4h-4zM7 16h4v4H7z"/></svg>调参</a>
@@ -532,7 +513,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <section class="presets"><strong>快捷实验</strong><button id="demoBm">雪地赤狐 · BM3D</button><button id="building">古建筑 · PhaseLab</button><button id="stripe">鹦鹉 · 周期条纹</button><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3"/></svg>图像仅在本机处理</span></section>
 </main>
 <dialog id="info"><div class="dialoghead"><h2>实验说明</h2><button aria-label="关闭" class="close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<h3>选择素材和算法</h3><p>点击「素材库」展开全部样图。点选缩略图或上传一张照片，修改参数后会自动处理。三图对比按 4∶3 居中裁切。展开下方「超分辨率 · 高清导出」可直接使用上传原文件，固定导出 4 亿像素，可选居中裁切或保留原比例，也可改用当前修复图。标有 HD 的样图可提供 1440 × 1080 的原生细节。超过原始尺寸时会标明插值放大。新增照片为 AI 生成，星形和扫频测试图按所选分辨率直接绘制。高清模式耗时和内存较高，建议手机先用 512 × 384。当前版本在全图求解，分辨率高时耗时和内存会增加。</p><h3>BM3D 去噪</h3><p>先用「雪地赤狐 · BM3D」试验高斯噪声。在处理过程中可对比相似块分组、硬阈值初估及维纳精修。快速与精细模式使用不同的搜索范围和分组上限。此版本在亮度通道使用 DCT 和 Hadamard 变换。</p>
+<h3>选择素材和算法</h3><p>点击「素材库」展开全部样图。点选缩略图或上传一张照片，修改参数后会自动处理。上传后自动适配预览尺寸，按图像噪声和边缘调整处理强度，不添加模拟噪声。三图对比仅预览中央 4∶3 区域，高清导出默认保留原图比例。展开下方「超分辨率 · 高清导出」可直接使用上传原文件，固定导出 4 亿像素，可选居中裁切或保留原比例，也可改用当前修复图。标有 HD 的样图可提供 1440 × 1080 的原生细节。超过原始尺寸时会标明插值放大。新增照片为 AI 生成，星形和扫频测试图按预览尺寸绘制。高清导出耗时和内存占用较高。</p><h3>BM3D 去噪</h3><p>先用「雪地赤狐 · BM3D」试验高斯噪声。在处理过程中可对比相似块分组、硬阈值初估及维纳精修。快速与精细模式使用不同的搜索范围和分组上限。此版本在亮度通道使用 DCT 和 Hadamard 变换。</p>
 <h3>查看结果</h3><p>放大后，在任意一张图上拖动可同步定位，点百分比复位。点击图片右下角的放大图标可单独查看。处理过程可逐步回放，顶端始终保留三张对照图。点击顶部「4 亿像素导出」进入高清设置，确认图像来源后点击「导出 4 亿像素 PNG」，「导出三图」会保存包含三张图和评分的对照图。</p>
 <h3>同输入对照</h3><p>单图模式不会增加模糊。连续光学场为模拟标定的五帧采集，所有方法都用相同的前四帧交织图。PhaseLab 可以使用第五帧、两阶段 BM3D 和小型残差网络。可分别关闭进行消融。7.0 回放使用原始分区模拟和已知参数，限宽 1024。对照表可导出参数和评分。</p>
 <h3>频域陷波</h3><p>自动模式寻找全局稳定的窄带峰。默认仅在模拟高斯噪声单独出现或与条纹叠加时加用 BM3D。可切换到「关闭 · 仅陷波」核对。陷波页上传图片会自动清空模拟噪声并切到单图。手动时先选中处理过程的输入频谱，再点击亮峰。规则纹理可能被误判。带宽会影响中心附近的频点。上传真实噪声图片时，选单图并移除模拟噪声。没有外部干净真值时，评分仅衡量相对上传图的改动。</p>
@@ -1549,6 +1530,11 @@ function init(o){
  }
  focus37=is37()?blurScore(source,w*factor,h*factor):0;
  profile38=(method==='E38'||method==='E39')?assess38(source,w*factor,h*factor):null;
+ if(mode40==='E40'&&mode==='native'&&profile38?.fineNoise>4){
+   profile38.noise=Math.max(profile38.noise,Math.min(14,profile38.fineNoise));
+   profile38.regular=false;
+   profile38.bx=profile38.by=0;
+ }
  variant39=o.variant39||'full';
  local39=method==='E39'&&variant39==='full'?learn39(source,w,h,F):null;
  if(method==='E39'){
@@ -1562,7 +1548,15 @@ function init(o){
   const p=profile38;
   info+=!p?' 输入太小，保守重建。':p.regular?' 按双向轻微模糊校正。':' '+(p.noise>=2?'抑制噪声 · ':'')+(p.jpeg>.55?'检测到压缩痕迹 · ':'')+(p.bx+p.by<.015?'保留观测边缘':p.bx>p.by*1.6?'校正水平模糊':p.by>p.bx*1.6?'校正垂直模糊':'校正双向模糊');
  }else if(is37())info+=(focus37>.62?' 已按估计模糊程度校正。':' 已启用原始细节保护。');
- if(mode40==='E40G')info+=' 生成纹理仅供观感参考。';postMessage({act:'ready',info})
+ if(mode40==='E40G')info+=' 生成纹理仅供观感参考。';
+ // Keep the trained scale and local content weights. Reduce detail gain on noisy inputs.
+ let autoGain=100;
+ if(mode40==='E40'&&mode==='native'&&profile38){
+   const {noise,jpeg,bx,by,regular}=profile38;
+   const blur=regular?1:Math.min(1,(bx+by)/.28);
+   autoGain=5*Math.round((100+10*blur-25*Math.min(1,noise/10)-10*jpeg)/5);
+ }
+ postMessage({act:'ready',info,autoGain})
 }
 // E36 — interpolation in log magnification. Rows = 4x, 8x, 16x, 32x.
 // Within each row: smooth, edge, texture. Columns: learned residual,
@@ -1619,6 +1613,7 @@ const estimator38={"mean":[5.996115130479011,2.639381900545763,5.301568292787397
 let profile38=null;
 function assess38(rgb,w,h){
  if(Math.min(w,h)<6)return null;
+ let fineNoise=0;
  const f=[],stride=Math.max(1,Math.floor(Math.sqrt(w*h/42000))),Y=new Float32Array(w*h);
  for(let i=0;i<Y.length;i++)Y[i]=.299*rgb[3*i]+.587*rgb[3*i+1]+.114*rgb[3*i+2];
  const C=[[1],[-1,1],[1,-2,1],[1,-3,3,-1],[1,-4,6,-4,1]];
@@ -1631,6 +1626,11 @@ function assess38(rgb,w,h){
     if(chroma){r+=c*(rgb[3*j]-rgb[3*j+1]);b+=c*(rgb[3*j+2]-rgb[3*j+1])}
    }
    sq+=z*z;abs+=Math.abs(z);col+=r*r+b*b;count++
+  }
+  // A diffuse diagonal response can reveal luminance noise even when chroma is clean.
+  if(dx===1&&dy===1&&sq>0){
+    const density=abs/Math.sqrt(sq*count);
+    fineNoise=.5*Math.sqrt(sq/count)*Math.max(0,Math.min(1,(density-.70)/.10));
   }
   f.push(Math.log(.01+sq/count),Math.log(.01+abs/count));
   if(chroma)f.push(Math.log(.01+col/count))
@@ -1659,7 +1659,7 @@ function assess38(rgb,w,h){
   ns=noise*(1-jpeg)*clamp((low-3.5)/2.5)*clamp((noise-5)/2.5);
  }
  const regular=focus37>.92&&Math.abs(bx-by)<.05&&Math.max(bx,by)<.19&&jpeg<.25&&noise<2;
- return {bx:cap*(bx<.047?0:bx),by:cap*(by<.047?0:by),noise:ns,jpeg,regular}
+ return {bx:cap*(bx<.047?0:bx),by:cap*(by<.047?0:by),noise:ns,jpeg,regular,fineNoise}
 }
 function restore38(src,w,h,scale){
  if(!profile38)return src;
@@ -2650,10 +2650,11 @@ function mount(root, execute, sourceNames, options = {}) {
   let colored=true, refItem, activeTray, currentStage, lastPreview=0;
   const records=new Map();
   let lastInputKey='',fileSerial=0,lastLogId=-1,startedAt=0;
-  const modeLabel={single:'单图加噪',five:'连续光学场',legacy:'7.0 采样回放'};
+  let uploadWidth=256, pendingPhoto=0;
+  const modeLabel={single:'单图处理',five:'连续光学场',legacy:'7.0 采样回放'};
   function inputKey(o){return JSON.stringify([o.source,o.source==='upload'?fileSerial:0,o.width,o.seed,o.mode,o.layers,o.pattern])}
   function observationText(o){
-    if(o.method==='notch'&&o.mode==='single'&&!o.layers.length)return '直接处理原图 · 无额外加噪，评分仅反映相对原图的变化';
+    if(o.mode==='single'&&!o.layers.length)return '直接处理原图 · 无额外加噪，评分仅反映相对原图的变化';
     if(o.mode==='single')return '单图输入 · 切换算法保留噪声、尺寸和种子';
     const aux=o.method==='phase'&&o.useFifth;
     return (o.mode==='legacy'?'旧版观测 · ':'')+(aux?'前四帧交织 + 第五帧辅助':'仅前四帧交织')+(o.method==='phase'?' · 已知模拟标定':'')+' · 切换算法保留采样';
@@ -2928,7 +2929,7 @@ const hdUpdate=(()=>{
   worker?.terminate();worker=null;low=null;ready=false;stamp++;info='';grid.hidden=true;clearTimeout(tick);lock(false);message('')
  }
  const fit=$('hdFit'),rawOption=src.querySelector('[value=native]');
- let raw=null,lastFile=null,lastInputSrc=null;
+ let raw=null,lastFile=null,lastInputSrc=null,manualGain=false;
  const isNative=()=>src.value==='native';
  const fmt=(a,b)=>a+' × '+b;
  // Always >= 400,000,000 pixels, including portrait, panoramic and burst frames.
@@ -2985,6 +2986,7 @@ const hdUpdate=(()=>{
    multi?'首张按文件名确定。建议同曝光、同构图连拍 4 张静止场景，允许轻微平移。合并后不再重复去模糊。连拍长边上限 512 像素，大图建议同时比较单张原文件。':
    src.value==='repair'?'对当前观测图执行 RGB 椒盐修复，极小黑白细节也可能被消除。':
    src.value==='result'?'使用三图对比最后一步的修复图，沿用上方尺寸与彩色或灰度选择。':'使用三图对比中的原图，跳过加噪与修复。';
+  if(isNative()&&model.value==='E40')tip+=' 自动匹配放大倍率和图像细节，可手动调整强度。';
   if(model.value.startsWith('E40'))tip+=' 依局部纹理估计内容，也可手动选类。风险图标记基础重建可能出错的位置，仅影响预览。'+(model.value==='E40G'?' 生成纹理含推测，标牌和建筑手动模式停用随机纹理。':' 保真模式关闭随机纹理。');
   if(model.value==='E39')tip+=' 从本图的缩小副本学习纹理，分区验证后修正，按估计的清晰输入校验回采。';
   if(model.value==='E38')tip+=' 先估计模糊方向和噪声，再作自适应重建。清晰照片可与自适应重建直接比较。';
@@ -2992,14 +2994,14 @@ const hdUpdate=(()=>{
   if(multi&&album)tip+=' 已读入 '+album.frames.length+' 张，首帧为 '+album.name+'。';
   $('hdTip').textContent=tip+' 上方评分仅适用于三图对比。';
   if(!w)message(multi?'请先选择连拍图片。':'等待上方复原完成。');
-  if(dots&&w*h>262144){message('亮点拟合限小图，请切换到自适应重建或选用宽度 512 以内的对比图。');w=h=0}
+  if(dots&&w*h>262144){message('亮点拟合限小图，请切换到自适应重建。');w=h=0}
   dimensions();lock(false)
  }
  function dimensions(){
   [ow,oh]=!w?[0,0]:raw?[raw.tw,raw.th]:target(w,h);
   mag.textContent=w?fmt(ow,oh):'4 亿像素';
   const scale=oh/h;
-  $('hdPct').textContent=gain.value+'%';
+  $('hdPct').textContent=isNative()&&model.value==='E40'&&!manualGain&&!ready?'自动':gain.value+'%';
   gain.style.setProperty('--pct',gain.value/gain.max*100+'%');
   $('hdDims').textContent=w?fmt(w,h)+' → '+fmt(ow,oh)+' · '+Number(scale.toFixed(2))+'×':'';
   const note=$('hdPolicy');
@@ -3088,7 +3090,13 @@ const hdUpdate=(()=>{
    worker.onmessage=({data:o})=>{
     if(local!==stamp)return;
     if(o.act==='fail'){fail(o.message);return}
-    if(o.act==='ready'){ready=true;info=o.info;run();return}
+    if(o.act==='ready'){
+      ready=true;info=o.info;
+      if(isNative()&&model.value==='E40'&&!manualGain){
+        gain.value=o.autoGain;dimensions();
+      }
+      run();return
+    }
     if(o.act==='preview'&&o.id===req){
      put($('hdA'),o.a,o.rw,o.rh);put($('hdB'),o.b,o.rw,o.rh);
      $('hdLeft').textContent=src.value==='multi'?'首帧 · 双三次插值':'输入 · 双三次插值';
@@ -3131,9 +3139,10 @@ const hdUpdate=(()=>{
   }catch(e){if(local===stamp)message(e.message)}finally{reading=false;if(!busy)lock(false)}
  };
  $('risk40').onchange=()=>{if(grid.hidden)begin('view');else query()};
- $('content40').onchange=src.onchange=fit.onchange=model.onchange=$('hdGuard').onchange=reset;
+ $('content40').onchange=fit.onchange=$('hdGuard').onchange=reset;
+ src.onchange=model.onchange=()=>{if(!manualGain)gain.value=100;reset()};
  $('hdEdge').onchange=()=>{const view=!grid.hidden;clear();dimensions();if(view)begin('view')};
- gain.oninput=()=>{dimensions();clearTimeout(tick);if(!grid.hidden)tick=setTimeout(query,100)};
+ gain.oninput=()=>{manualGain=true;dimensions();clearTimeout(tick);if(!grid.hidden)tick=setTimeout(query,100)};
  map.onclick=e=>{let z=map.getBoundingClientRect();cx=(e.clientX-z.left)/z.width;cy=(e.clientY-z.top)/z.height;query()};
  map.onkeydown=e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();
   cx=Math.max(0,Math.min(1,cx+.035*((e.key==='ArrowRight')-(e.key==='ArrowLeft'))));cy=Math.max(0,Math.min(1,cy+.035*((e.key==='ArrowDown')-(e.key==='ArrowUp'))));query()};
@@ -3170,8 +3179,13 @@ const hdUpdate=(()=>{
   rawOption.disabled=!uploaded;
   const changed=lastFile!==file||cfg.source!==lastInputSrc;
   lastFile=file;lastInputSrc=cfg.source;
-  if(changed&&src.value!=='multi'){
-   if(uploaded){src.value='native';model.value='E40'}else if(isNative())src.value='result';
+  if(changed&&(uploaded||src.value!=='multi')){
+    if(!uploaded&&!manualGain)gain.value=100;
+   if(uploaded){
+      src.value='native';model.value='E40';fit.value='full';
+      $('content40').value='-1';$('hdEdge').checked=false;$('risk40').checked=false;
+      gain.value=100;manualGain=false;
+    }else if(isNative())src.value='result';
    if(el.open)reset()
   }else if(dirty&&el.open&&src.value!=='multi'&&!isNative())reset()
  }
@@ -3289,6 +3303,7 @@ const hdUpdate=(()=>{
     clearTimeout(delay);
     pause();
     state.clear();
+    if(next.source!==cfg.source)pendingPhoto++;
     cfg=next;
     hdUpdate(state.get());
     if(inputKey(cfg)!==lastInputKey){records.clear();drawLog();lastInputKey=inputKey(cfg)}
@@ -3299,6 +3314,14 @@ const hdUpdate=(()=>{
     }
   }
   function update(patch, rebuild = true) {
+    if (patch.source || (patch.method && cfg.source==='upload')) {
+      const source=patch.source??cfg.source, method=patch.method??cfg.method;
+      const width=source==='upload' && method!=='net' ? uploadWidth : 256;
+      if(width!==cfg.width){
+        initFrequency();
+        patch={...patch,width,kx:13,ky:7};
+      }
+    }
     change(adjust(cfg, patch), rebuild);
   }
   function stripePreset(mixed=false,raw=false){
@@ -3317,13 +3340,11 @@ const hdUpdate=(()=>{
     $('denoise').textContent=hasBM()?'关闭 BM3D，仅陷波':'加用 BM3D 去噪';
     $('observation').value=cfg.mode;$('basis').textContent=observationText(cfg);
     $('patternBox').hidden=!cfg.layers.some(l=>l.type==='periodic');$('pattern').value=String(cfg.pattern);
-    for(const w of [1440,2048])$('sz'+w).disabled=cfg.mode==='legacy';
     for (const b of $('gallery').children) b.setAttribute('aria-pressed', String(b.dataset.source===cfg.source));
     choose($('source'), file ? {
       ...sourceNames,
       upload: file.name
     } : sourceNames, cfg.source);
-    for(const w of [256,512,1024,1440,2048])$('sz'+w).setAttribute('aria-pressed',String(w===cfg.width));
     const gallery=$('gallery');
     const sel=Array.from(gallery.children).find(b=>b.dataset.source===cfg.source);
     if(sel && (sel.offsetLeft<gallery.scrollLeft || sel.offsetLeft+sel.offsetWidth>gallery.scrollLeft+gallery.clientWidth))
@@ -3428,7 +3449,7 @@ const hdUpdate=(()=>{
       const tip=document.createElement('small');
       tip.textContent=(cfg.layers.some(l=>l.type==='periodic')?'频谱中的白圈代表识别出的共轭峰。':'当前没有叠加条纹。未发现可靠峰时保留原图，随机噪声可开启残余去噪。')+' 选中「输入频谱」后点击亮峰，可切到邻域拟合。';
       p.append(tip);
-    } else if(cfg.method==='net')p.append('灰度盲去噪。使用原包 ONNX 权重，首次运行建议选择 256 × 192。');
+    } else if(cfg.method==='net')p.append('灰度盲去噪。首次运行需要下载模型，预览尺寸自动适配。');
     else{
       select('非局部先验','nonlocal',{0:'关',1:'BM3D'});
       if(cfg.mode!=='single'){
@@ -3471,20 +3492,29 @@ const hdUpdate=(()=>{
     source: e.target.value
   });
   for (const key of ['kx','ky']) $(key).oninput = () => change(cfg,false);
-  // Keep uncommitted frequency text intact even when the smaller grid excludes the old point.
-  for(const width of [256,512,1024,1440,2048])$('sz'+width).onclick=()=>{
-    if(width!==cfg.width) update({width,kx:13,ky:7});
-  };
-  $('file').onchange = e => {
-    const f = e.target.files[0];
-    if (f) {
-      fileSerial++;file=f;
-      e.target.value = '';
-      if(cfg.method==='notch'){
-        initFrequency();
-        update({source:'upload',mode:'single',layers:[],pattern:0,residual:0,notchMode:0,depth:1,bandwidth:0,kx:13,ky:7});
-      }else update({source:'upload'});
-    }
+  $('file').onchange = async e => {
+    const f=e.target.files[0];
+    if(!f)return;
+    e.target.value='';
+    const request=++pendingPhoto;
+    const img=new Image(), url=URL.createObjectURL(f);
+    try {
+      img.src=url;
+      await img.decode();
+      if(request!==pendingPhoto)return;
+      // 4:3 is only the comparison grid. The export worker reads the original file.
+      const native=Math.min(img.naturalWidth,img.naturalHeight*4/3);
+      const smallDevice=navigator.deviceMemory<=4 || navigator.hardwareConcurrency<=4;
+      uploadWidth=native>=1024&&!smallDevice?1024:native>=512?512:256;
+    } catch {
+      if(request===pendingPhoto)$('detail').textContent='无法读取图片，请选择浏览器支持的照片。';
+      return;
+    } finally { URL.revokeObjectURL(url); }
+    fileSerial++;file=f;
+    initFrequency();
+    $('seed').value=String(cfg.seed);
+    update({source:'upload',method:'phase',mode:'single',layers:[],pattern:0,
+      kx:13,ky:7,notchMode:0,nonlocal:1,phase:55,bmSigma:0,bmFine:false});
   };
   $('run').onclick = run;
   $('stop').onclick = () => {
@@ -3492,7 +3522,7 @@ const hdUpdate=(()=>{
     state.clear('stopped');
   };
   $('reset').onclick = () => {
-    file = null;
+    pendingPhoto++;file = null;
     $('file').value = '';
     $('zoom').value = 1;
 
@@ -5542,7 +5572,9 @@ async function restore8(obs,w,h,cfg,progress,checkpoint,preview){
     y=fix(y,w);if(t)t=fix(t,w/2);add('脉冲抑制',y,'仅替换局部极端值。');
   }
   const gaussian=random.length===1&&random[0].type==='gaussian';
-  const sigma=gaussian?random[0].value:random.length?bm.estimate(y,w,h):0;
+  const photo=cfg.source==='upload'&&!F&&!cfg.layers.length;
+  const noise=photo?bm.estimate(y,w,h):0;
+  const sigma=photo?(noise<6?0:noise):gaussian?random[0].value:random.length?bm.estimate(y,w,h):0;
   let guide=y;
   if(cfg.nonlocal&&sigma>.05){
     const result=await bm.run(y,w,h,{...cfg,bmSigma:sigma},(s,v)=>progress('非局部先验 · '+s,.1+.42*v),checkpoint,()=>{});
@@ -5555,7 +5587,19 @@ async function restore8(obs,w,h,cfg,progress,checkpoint,preview){
     if(!cfg.nonlocal&&sigma>0)guide=parts['05-methods/wavelet.mjs'].wave(y,w,h,cfg).at(-1).x;
     const raw=await phaseBlend(guide,y,w,h,sigma,cfg.phase/100,checkpoint);
     const recovered=cfg.nonlocal?stabilize(raw,guide,w,h,sigma,.45):raw;
-    add('单图幅相校正',recovered,'单图模式不引入光学模糊或第五帧。相位参考来自观测亮度，比较时请标注非局部先验。');
+    if(photo){
+      // Enhance broad edges more than sharp transitions. Clamp to the local range.
+      const out=recovered.slice(),weight=.65/(1+(noise/6)**2);
+      for(let r=1;r<h-1;r++)for(let c=1;c<w-1;c++){
+        const k=r*w+c,v=recovered[k],a=recovered[k-1],b=recovered[k+1],u=recovered[k-w],d=recovered[k+w];
+        const lo=Math.min(a,b,u,d,v),hi=Math.max(a,b,u,d,v);
+        const contrast=hi-lo;
+        if(contrast<Math.max(4,noise*2))continue;
+        const gain=weight*32/(32+contrast);
+        out[k]=Math.max(lo,Math.min(hi,v+gain*(v-(a+b+u+d)/4)));
+      }
+      add('自适应细节增强',out,'已按噪声与局部对比度调整细节权重。预览居中裁切，高清导出默认使用完整原图。');
+    }else add('单图幅相校正',recovered,'单图模式不引入光学模糊或第五帧。相位参考来自观测亮度，比较时请标注非局部先验。');
     return steps;
   }
   const fit=t&&!F.old&&cfg.adapt?calibrate(guide,t,F,sigma):F;
