@@ -404,6 +404,17 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 #params select{width:55%;font-size:.82rem}
 #notchNote{padding:10px 12px;background:#e9f6f1;color:#195c54;border-radius:8px;font-size:.86rem;margin-top:10px;overflow-wrap:anywhere}
 #quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);color:#155f57;font-size:.9rem}
+.waveChoice{display:flex;align-items:center;gap:8px;font-weight:600}
+#waveTest{width:156px;height:36px}
+@media(max-width:750px){.waveChoice{grid-column:1/-1}#waveTest{flex:1;min-width:0}}
+#waveResults{flex-basis:100%;grid-column:1/-1;min-width:0}
+#waveResults summary{cursor:pointer;font-weight:600}
+#waveResults p{line-height:1.65;margin:.55em 0;color:var(--muted)}
+#waveResults table{font-size:.87rem;width:100%;border-collapse:collapse;max-width:780px;font-variant-numeric:tabular-nums}
+#waveResults :is(td,th){padding:5px 8px;text-align:right;border-bottom:1px solid var(--line)}
+#waveResults th:first-child{text-align:left}
+#waveResults thead{background:var(--tint)}
+@media(max-width:520px){#waveResults table{font-size:.74rem}#waveResults :is(td,th){padding:5px 2px}}
 #quick button{min-height:34px;font-size:.875rem}
 #quick #denoise{margin-left:auto;background:#e6f6f2;border-color:#9acbc2}
 #notchNote[data-unchanged="1"]{color:#833b12;background:#fff3dd}
@@ -454,7 +465,12 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <button data-m="bm" title="BM3D · 相似块协同去噪"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor"/></svg>BM3D</button>
 <button data-m="net"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17h12M5 15l6-9m2 0 6 9M12 11v6"/></svg>Restormer</button><button data-m="notch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 4-16 3 8h3M3 20h3m12 0h3"/></svg>频域陷波</button></div>
 <div class="observations"><label>观测方式<select id="observation"><option value="five">连续光学场</option><option value="single">单图处理</option><option value="legacy">7.0 采样回放</option></select></label><span id="basis"></span></div><div id="quick" hidden>
-<strong>频域陷波</strong><button id="pure">纯条纹实验</button><button id="mixed">双频 + 高斯</button><button id="asIs">不加噪，处理原图</button><button id="denoise"></button></div><div class="inset">
+<label class="waveChoice">波纹实验<select id="waveTest"><option value="" disabled>选择波形</option></select></label><button id="pure">纯条纹实验</button><button id="mixed">双频 + 高斯</button><button id="asIs">不加噪，处理原图</button><button id="denoise"></button>
+<details id="waveResults"><summary>查看 14 种波纹的实测对比</summary>
+<p>24 幅内置素材，256 × 192，浮点亮度叠加，自动多频，仅陷波。增益为处理前后的亮度 PSNR 平均差（dB），改善数按差值大于零计。下表是固定测试结果，与当前图片的评分分开。</p>
+<table><thead><tr><th scope="col">波形</th><th>幅度 43<br>增益</th><th>改善数</th><th>幅度 25<br>增益</th><th>改善数</th></tr></thead>
+<tbody><tr><th scope='row'>整数单频</th><td>+39.54</td><td>24/24</td><td>+34.00</td><td>23/24</td></tr><tr><th scope='row'>半格偏移</th><td>+39.59</td><td>24/24</td><td>+33.97</td><td>23/24</td></tr><tr><th scope='row'>双频交叉</th><td>+36.35</td><td>24/24</td><td>+30.14</td><td>24/24</td></tr><tr><th scope='row'>振幅变化</th><td>+11.44</td><td>23/24</td><td>+9.81</td><td>19/24</td></tr><tr><th scope='row'>同心圆波</th><td>-0.06</td><td>0/24</td><td>-0.15</td><td>0/24</td></tr><tr><th scope='row'>倾斜椭圆波</th><td>-0.07</td><td>0/24</td><td>-0.14</td><td>0/24</td></tr><tr><th scope='row'>采样函数 Sa</th><td>-0.25</td><td>0/24</td><td>-0.42</td><td>0/24</td></tr><tr><th scope='row'>采样混叠</th><td>+39.16</td><td>24/24</td><td>+34.61</td><td>24/24</td></tr><tr><th scope='row'>线性扫频</th><td>+0.09</td><td>18/24</td><td>-0.11</td><td>3/24</td></tr><tr><th scope='row'>方波条纹</th><td>+4.25</td><td>17/24</td><td>+6.44</td><td>18/24</td></tr><tr><th scope='row'>三角波条纹</th><td>+17.39</td><td>24/24</td><td>+16.51</td><td>22/24</td></tr><tr><th scope='row'>局部条纹</th><td>-0.18</td><td>2/24</td><td>-0.47</td><td>0/24</td></tr><tr><th scope='row'>双源圆波</th><td>-0.12</td><td>1/24</td><td>-0.25</td><td>0/24</td></tr><tr><th scope='row'>弯曲条纹</th><td>+2.31</td><td>22/24</td><td>+0.67</td><td>14/24</td></tr></tbody></table>
+<p>若先将输入截至 0–255 并取整，幅度 43 的单频平均增益降至 18.46 dB。采样函数取 Sa(t) = sin(t)/t，采样混叠只模拟超出奈奎斯特频率的单一正弦折叠成的条纹。无干扰时，24 幅素材中有 1 幅彩色织物被误处理。请查看“抑制分量”，核对是否误删真实纹理。</p></details></div><div class="inset">
 <div class="headline"><h1>三图对比</h1><section class="status" role="status" aria-live="polite"><b id="state">示例 · 加载中</b><span id="elapsed"></span></section>
 <div class="tools"><a href="#settings" class="tune"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9m4 0h5M3 18h4m4 0h10M12 4h4v4h-4zM7 16h4v4H7z"/></svg>调参</a>
 <button id="color" title="切换彩色与灰度，导出采用相同色彩模式" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18q3 0 2-3t3-3q5 0 4-5a9 9 0 0 0-9-7M7 12h.4M10 8h.4M15 8h.4"/></svg><span>彩色</span></button>
@@ -497,7 +513,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 </div></section>
 <div class="bottom">
 <aside id="settings">
-<section class="block"><h2><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3m2-6v12m4-15v18m4-13v8m4-11v14m3-7h-1"/></svg>噪声设置<button id="add" class="text"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>添加噪声</button></h2><div id="layers"></div><label id="patternBox" hidden>条纹形态<select id="pattern"><option value="0">整数单频</option><option value="1">半格偏移</option><option value="2">双频交叉</option><option value="3">振幅变化</option></select></label>
+<section class="block"><h2><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3m2-6v12m4-15v18m4-13v8m4-11v14m3-7h-1"/></svg>噪声设置<button id="add" class="text"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>添加噪声</button></h2><div id="layers"></div><label id="patternBox" hidden>波纹形态<select id="pattern"><option value="0">整数单频</option><option value="1">半格偏移</option><option value="2">双频交叉</option><option value="3">振幅变化</option><option value="4">同心圆波</option><option value="5">倾斜椭圆波</option><option value="6">采样函数 Sa</option><option value="7">采样混叠</option><option value="8">线性扫频</option><option value="9">方波条纹</option><option value="10">三角波条纹</option><option value="11">局部条纹</option><option value="12">双源圆波</option><option value="13">弯曲条纹</option></select></label>
 <label>随机种子<input id="seed" type="number" min="0" max="4294967295" step="1"></label></section>
 <section class="block"><h2><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9m4 0h5M3 18h4m4 0h10M12 4h4v4h-4zM7 16h4v4H7z"/></svg>算法参数<span class="sub" id="paramName"></span></h2>
 <div id="frequency" hidden><label>横向频点 kx<input id="kx" type="number" value="13" step="1" required></label><label>纵向频点 ky<input id="ky" type="number" value="7" step="1" required></label>
@@ -516,7 +532,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <h3>选择素材和算法</h3><p>点击「素材库」展开全部样图。点选缩略图或上传一张照片，修改参数后会自动处理。上传后自动适配预览尺寸，按图像噪声和边缘调整处理强度，不添加模拟噪声。三图对比仅预览中央 4∶3 区域，高清导出默认保留原图比例。展开下方「超分辨率 · 高清导出」可直接使用上传原文件，固定导出 4 亿像素，可选居中裁切或保留原比例，也可改用当前修复图。标有 HD 的样图可提供 1440 × 1080 的原生细节。超过原始尺寸时会标明插值放大。新增照片为 AI 生成，星形和扫频测试图按预览尺寸绘制。高清导出耗时和内存占用较高。</p><h3>BM3D 去噪</h3><p>先用「雪地赤狐 · BM3D」试验高斯噪声。在处理过程中可对比相似块分组、硬阈值初估及维纳精修。快速与精细模式使用不同的搜索范围和分组上限。此版本在亮度通道使用 DCT 和 Hadamard 变换。</p>
 <h3>查看结果</h3><p>放大后，在任意一张图上拖动可同步定位，点百分比复位。点击图片右下角的放大图标可单独查看。处理过程可逐步回放，顶端始终保留三张对照图。点击顶部「4 亿像素导出」进入高清设置，确认图像来源后点击「导出 4 亿像素 PNG」，「导出三图」会保存包含三张图和评分的对照图。</p>
 <h3>同输入对照</h3><p>单图模式不会增加模糊。连续光学场为模拟标定的五帧采集，所有方法都用相同的前四帧交织图。PhaseLab 可以使用第五帧、两阶段 BM3D 和小型残差网络。可分别关闭进行消融。7.0 回放使用原始分区模拟和已知参数，限宽 1024。对照表可导出参数和评分。</p>
-<h3>频域陷波</h3><p>自动模式寻找全局稳定的窄带峰。默认仅在模拟高斯噪声单独出现或与条纹叠加时加用 BM3D。可切换到「关闭 · 仅陷波」核对。陷波页上传图片会自动清空模拟噪声并切到单图。手动时先选中处理过程的输入频谱，再点击亮峰。规则纹理可能被误判。带宽会影响中心附近的频点。上传真实噪声图片时，选单图并移除模拟噪声。没有外部干净真值时，评分仅衡量相对上传图的改动。</p>
+<h3>频域陷波</h3><p>选择「波纹实验」中的波形会切到单图处理，幅度设为 43，关闭 BM3D。可在噪声设置中调节幅度。自动模式寻找全局稳定的窄带峰。默认仅在模拟高斯噪声单独出现或与条纹叠加时加用 BM3D。可切换到「关闭 · 仅陷波」核对。上传照片后，请再选「频域陷波」。手动时先选中处理过程的输入频谱，再点击亮峰。规则纹理可能被误判。带宽会影响中心附近的频点。上传真实噪声图片时，选单图并移除模拟噪声。没有外部干净真值时，评分仅衡量相对上传图的改动。</p>
 <p>PSNR 和 SSIM 基于相对原图的亮度误差，通常越高越好。彩色预览沿用原图色度，算法只处理亮度。导出采用 8 位通道，超范围的值会截断。参考图和特征图不评分。</p>
 <small>image_restoration_toolbox · 本地计算</small></dialog>
 <dialog id="big"><div class="dialoghead"><h2 id="bigName">查看图片</h2><button aria-label="关闭" class="close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><img id="bigImage" alt="放大预览"><div id="largeControls"><button id="seeOriginal">原图</button><button id="seeNoisy">加噪图</button><button id="seeRestored">修复图</button><a id="saveImage" class="text"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存</a></div></dialog>
@@ -2141,7 +2157,7 @@ const ranges = Object.freeze({
   shot: ['泊松 · 中灰 σ', 5, 60, 20, 1],
   speckle: ['散斑 %', 1, 70, 15, 1],
   spatial: ['空间变化 · 高噪区 σ', 1, 100, 36, 1],
-  periodic: ['周期条纹幅度', 1, 90, 25, 1],
+  periodic: ['波纹幅度', 1, 90, 25, 1],
   sensor: ['传感器 · 白场总光子数', 200, 8000, 3200, 100]
 });
 Object.values(ranges).forEach(Object.freeze);
@@ -2212,7 +2228,7 @@ function settings(patch = {}) {
   } = cfg;
   if(!['single','five','legacy'].includes(mode)||!['fir','wave','bm','net','phase','notch'].includes(method))throw Error('算法配置无效');
   for(const key of ['nonlocal','learn','adapt','useFifth'])checkInt(cfg[key],0,1);checkInt(cfg.residual,0,2);
-  checkInt(cfg.pattern,0,3);checkInt(cfg.notchMode,0,2);checkInt(cfg.bandwidth,0,3);checkInt(cfg.maxPeaks,1,6);checkInt(cfg.sensitivity,4,18);
+  checkInt(cfg.pattern,0,13);checkInt(cfg.notchMode,0,2);checkInt(cfg.bandwidth,0,3);checkInt(cfg.maxPeaks,1,6);checkInt(cfg.sensitivity,4,18);
   if (![256, 512, 1024, 1440, 2048].includes(width) || typeof source !== 'string' || !source.trim()) throw Error('图源或尺寸无效');
   if (!windows.includes(win) || ![11, 21, 31, 51].includes(taps) || typeof local !== 'boolean') throw Error('窗或小波参数错误');
   checkInt(cfg.bmSigma,0,100);
@@ -2691,7 +2707,7 @@ function mount(root, execute, sourceNames, options = {}) {
     if(s.id!==lastLogId)return;
     lastLogId=-1;
     const {jump,near}=seam8(s.ref,z.x,s.w,s.h);
-    const name=o.method==='phase'?names.phase+(o.mode!=='single'?(o.useFifth?' · 5 帧':' · 4 帧'):' · 单图')+(o.nonlocal?' + BM3D':'')+(z.desc?.includes('网络已启用')?' + MLP':'')+' · '+o.phase+'%':o.method==='notch'?['自动陷波','邻域拟合','定点投影'][o.notchMode]+(z.diagnostic?.post?' + BM3D':'')+(!z.diagnostic?.changed?' · 未改动':''):names[o.method];
+    const name=o.method==='phase'?names.phase+(o.mode!=='single'?(o.useFifth?' · 5 帧':' · 4 帧'):' · 单图')+(o.nonlocal?' + BM3D':'')+(z.desc?.includes('网络已启用')?' + MLP':'')+' · '+o.phase+'%':o.method==='notch'?(o.layers.some(l=>l.type==='periodic')?$('pattern').options[o.pattern].text+' · ':'')+['自动陷波','邻域拟合','定点投影'][o.notchMode]+(z.diagnostic?.post?' + BM3D':'')+(!z.diagnostic?.changed?' · 未改动':''):names[o.method];
     records.set(JSON.stringify(o),{name,input:s.input.score.psnr.toFixed(3),psnr:z.score.psnr.toFixed(3),ssim:z.score.ssim.toFixed(5),jump:jump.toFixed(3),near:near.toFixed(3),seconds:((performance.now()-startedAt)/1000).toFixed(2),cfg:JSON.stringify(o)});
     drawLog();
   }
@@ -3234,6 +3250,7 @@ const hdUpdate=(()=>{
     $('prev').disabled = s.index <= 0;
     $('counter').textContent = s.steps.length ? (s.index+1) + ' / ' + s.steps.length : '';
     $('context').textContent=s.cfg?(s.cfg.source==='upload'?file?.name:sourceNames[s.cfg.source])+' · '+(s.cfg.layers.map(l=>ranges[l.type][0]+' '+l.value).join(' + ')||'未加噪')+' · '+modeLabel[s.cfg.mode]:'';
+    if(s.cfg?.layers.some(l=>l.type==='periodic'))$('context').textContent=$('pattern').options[s.cfg.pattern].text+' · '+$('context').textContent;
     $('context').title = $('context').textContent;
     $('next').disabled = s.index < 0 || s.index >= s.steps.length - 1;
     $('play').disabled = s.steps.length < 2;
@@ -3324,11 +3341,15 @@ const hdUpdate=(()=>{
     }
     change(adjust(cfg, patch), rebuild);
   }
-  function stripePreset(mixed=false,raw=false){
+  for(const option of $('pattern').options)$('waveTest').add(option.cloneNode(true));
+  $('waveTest').onchange=e=>{
+    if(e.target.value!=='')stripePreset(false,false,+e.target.value);
+  };
+  function stripePreset(mixed=false,raw=false,pattern=0){
     initFrequency();
     const layers=raw?[]:[{type:'periodic',value:43}];
     if(mixed)layers.push({type:'gaussian',value:25});
-    update({mode:'single',method:'notch',layers,pattern:mixed?2:0,kx:13,ky:7,notchMode:0,depth:1,residual:mixed?1:0,maxPeaks:3,sensitivity:7,bandwidth:0});
+    update({mode:'single',method:'notch',layers,pattern:mixed?2:pattern,kx:13,ky:7,notchMode:0,depth:1,residual:mixed?1:0,maxPeaks:3,sensitivity:7,bandwidth:0});
   }
   $('pure').onclick=()=>stripePreset();
   $('mixed').onclick=()=>stripePreset(true);
@@ -3337,6 +3358,7 @@ const hdUpdate=(()=>{
   $('denoise').onclick=()=>update({residual:hasBM()?0:1});
   function controls() {
     $('quick').hidden=cfg.method!=='notch';
+    $('waveTest').value=cfg.mode==='single'&&cfg.layers.length===1&&cfg.layers[0].type==='periodic'&&!hasBM()?String(cfg.pattern):'';
     $('denoise').textContent=hasBM()?'关闭 BM3D，仅陷波':'加用 BM3D 去噪';
     $('observation').value=cfg.mode;$('basis').textContent=observationText(cfg);
     $('patternBox').hidden=!cfg.layers.some(l=>l.type==='periodic');$('pattern').value=String(cfg.pattern);
@@ -3447,7 +3469,7 @@ const hdUpdate=(()=>{
       range(p,'衰减 %',Math.round(100*cfg.depth),0,100,1,v=>update({depth:v/100},false));
       select('残余去噪','residual',{2:'自动 · 模拟高斯时用 BM3D',0:'关闭 · 仅陷波',1:'开启 BM3D'});
       const tip=document.createElement('small');
-      tip.textContent=(cfg.layers.some(l=>l.type==='periodic')?'频谱中的白圈代表识别出的共轭峰。':'当前没有叠加条纹。未发现可靠峰时保留原图，随机噪声可开启残余去噪。')+' 选中「输入频谱」后点击亮峰，可切到邻域拟合。';
+      tip.textContent=(cfg.layers.some(l=>l.type==='periodic')?'白圈标出检出的共轭峰。圆波、椭圆波等频谱分散，可能保留原样。':'当前没有叠加条纹。未发现可靠峰时保留原图，随机噪声可开启残余去噪。')+' 选中「输入频谱」后点击亮峰，可切到邻域拟合。';
       p.append(tip);
     } else if(cfg.method==='net')p.append('灰度盲去噪。首次运行需要下载模型，预览尺寸自动适配。');
     else{
@@ -3853,7 +3875,7 @@ function compose(x, w, h, layers, seed, {
         v = (oy + stride * Math.floor(i / w)) / fullH;
       const t = y[i],
         p = layer.value;
-      y[i] = layer.type==='periodic'&&pattern?t+stripe8(p,u,v,pattern):draw(t,u,v);
+      y[i] = layer.type==='periodic'&&pattern?t+stripe8(p,u,v,pattern,fullW):draw(t,u,v);
       // 仅供光学模型近似加权。周期项是平均功率，椒盐项沿用旧版经验常数。
       switch (layer.type) {
         case 'salt':
@@ -5073,7 +5095,25 @@ function seam8(ref,z,w,h){
   }
   return {jump:jump/n,near:near/n};
 }
-function stripe8(p,u,v,pattern){
+function stripe8(p,u,v,pattern,width){
+ if(pattern>=4){
+   const tau=2*Math.PI, x=u-.5, y=(v-.5)*.75;
+   const radius=Math.hypot(x,y), phase=tau*(13*u+7*v);
+   switch(pattern){
+     case 4:return p*Math.sin(tau*16*radius);
+     case 5:return p*Math.sin(tau*12*Math.hypot(.8*x+.6*y,1.65*(.8*y-.6*x)));
+     case 6:{const t=tau*9*x;return p*(t===0?1:Math.sin(t)/t)}
+     case 7:return p*Math.sin(tau*((width-17.25)*u+5*v));
+     case 8:return p*Math.sin(tau*(4*u+14*u*u+3*v));
+     case 9:return p*(Math.sin(phase)>=0?1:-1);
+     case 10:return p*2/Math.PI*Math.asin(Math.sin(phase));
+     case 11:return p*Math.sin(phase)*Math.exp(-26*((x+.12)**2+(y-.05)**2));
+     case 12:return p*.5*(Math.sin(tau*16*Math.hypot(x-.18,y))+
+                           Math.sin(tau*16*Math.hypot(x+.18,y)));
+     case 13:return p*Math.sin(phase+4*Math.sin(tau*2*v));
+   }
+ }
+
  const tau=2*Math.PI,t=tau*((pattern===0?13:13.5)*u+7*v);
  return p*Math.sin(t)*(pattern===3?.75+.25*Math.sin(tau*v):1)+(pattern===2?p*24/43*Math.cos(tau*(6*u-19.25*v)):0);
 }
