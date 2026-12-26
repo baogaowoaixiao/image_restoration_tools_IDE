@@ -467,7 +467,17 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
  #context{max-width:100%;flex:1 0 100%}
  #saveResult{min-height:42px}
 }
-</style></head><body>
+#study{padding:10px 20px;border-bottom:1px solid var(--line);color:#20454b}
+#study summary{cursor:pointer;font-size:.92rem;font-weight:650;color:#00675d}
+#study summary span{margin-left:10px;font-weight:400;color:var(--muted)}
+#cases{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+#cases button{font-size:.86rem;min-height:36px}
+#cases [aria-pressed=true]{color:#fff;background:#006e62;border-color:#006e62}
+#study p{font-size:.88rem;line-height:1.6}
+#caseResult{font-weight:600;margin-top:5px}
+#study a{display:inline-block;color:#00675d;font-size:.83rem;margin-top:6px}
+@media(max-width:720px){#study{padding:10px 12px}#study summary span{display:none}#cases{display:grid;grid-template-columns:1fr 1fr}#cases button{padding:5px;min-height:42px}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300766a'/%3E%3Cg fill='none' stroke='white' stroke-width='2'%3E%3Ccircle cx='12' cy='16' r='8'/%3E%3Ccircle cx='20' cy='16' r='8'/%3E%3C/g%3E%3C/svg%3E"></head><body>
 <noscript>请允许浏览器执行 JavaScript，以便在本机处理图像。</noscript>
 <section class="lab">
 <header><div class="wrap bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#08776b"/><g fill="none" stroke-width="2.5"><circle cx="15.5" cy="20" r="10" stroke="white"/><circle cx="24.5" cy="20" r="10" stroke="#9df7c5"/></g></svg>image_restoration_toolbox<span>图像复原</span></div>
@@ -482,6 +492,16 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <label class="upload camera"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>拍照增强<input id="camera" type="file" accept="image/*" capture="environment"></label></div>
 <div id="gallery" aria-label="图片素材"></div></section>
 <section class="panel compare">
+<details id="study">
+<summary>成果演示<span>同样的算法，哪些细节应该保留？</span></summary>
+<div id="cases" role="group" aria-label="对照实验">
+<button data-case="sine">单频条纹</button><button data-case="ellipse">椭圆波</button>
+<button data-case="fabric">无干扰织物</button><button data-case="four">四帧基线</button><button data-case="fixed">仅加第五帧</button><button data-case="five">五帧完整方案</button>
+</div>
+<p id="caseGuide">选择一项实验。前三项检验陷波的适用范围，后三项固定同一张古建筑和同一噪声种子，比较不同重建配置。</p>
+<p id="caseResult" role="status"></p>
+<a href="./experiments/notch-hd.csv" download>下载 72 组高清陷波实测数据（CSV）</a>
+</details>
 <div id="methods" aria-label="复原方法" role="group">
 <button data-m="phase"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>PhaseLab</button>
 <button data-m="fir"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M2 16c6 0 4-12 10-12s4 12 10 12"/></svg>窗函数</button><button data-m="wave"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12h4l3-8 5 16 3-12 3 4h4"/></svg>Haar 小波</button>
@@ -489,8 +509,8 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <button data-m="net"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17h12M5 15l6-9m2 0 6 9M12 11v6"/></svg>Restormer</button><button data-m="notch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 4-16 3 8h3M3 20h3m12 0h3"/></svg>频域陷波</button></div>
 <div id="quick" hidden>
 <label class="waveChoice">波纹实验<select id="waveTest"><option value="" disabled>选择波形</option></select></label><button id="pure">纯条纹实验</button><button id="mixed">双频 + 高斯</button><button id="asIs">不加噪，处理原图</button><button id="denoise"></button>
-<details id="waveResults"><summary>查看 14 种波纹的实测对比</summary>
-<p>24 幅内置素材，256 × 192，浮点亮度叠加，自动多频，仅陷波。增益为处理前后的亮度 PSNR 平均差（dB），改善数按差值大于零计。下表是固定测试结果，与当前图片的评分分开。</p>
+<details id="waveResults"><summary>查看 14 种波纹的历史对照（256 × 192）</summary>
+<p>历史实验使用 24 幅内置素材，浮点亮度叠加、自动多频、仅陷波。当前 2048 × 1536 的复测见“成果演示”。增益为处理前后的亮度 PSNR 平均差（dB），改善数按差值大于零计。下表是固定测试结果，与当前图片的评分分开。</p>
 <table><thead><tr><th scope="col">波形</th><th>幅度 43<br>增益</th><th>改善数</th><th>幅度 25<br>增益</th><th>改善数</th></tr></thead>
 <tbody><tr><th scope='row'>整数单频</th><td>+39.54</td><td>24/24</td><td>+34.00</td><td>23/24</td></tr><tr><th scope='row'>半格偏移</th><td>+39.59</td><td>24/24</td><td>+33.97</td><td>23/24</td></tr><tr><th scope='row'>双频交叉</th><td>+36.35</td><td>24/24</td><td>+30.14</td><td>24/24</td></tr><tr><th scope='row'>振幅变化</th><td>+11.44</td><td>23/24</td><td>+9.81</td><td>19/24</td></tr><tr><th scope='row'>同心圆波</th><td>-0.06</td><td>0/24</td><td>-0.15</td><td>0/24</td></tr><tr><th scope='row'>倾斜椭圆波</th><td>-0.07</td><td>0/24</td><td>-0.14</td><td>0/24</td></tr><tr><th scope='row'>采样函数 Sa</th><td>-0.25</td><td>0/24</td><td>-0.42</td><td>0/24</td></tr><tr><th scope='row'>采样混叠</th><td>+39.16</td><td>24/24</td><td>+34.61</td><td>24/24</td></tr><tr><th scope='row'>线性扫频</th><td>+0.09</td><td>18/24</td><td>-0.11</td><td>3/24</td></tr><tr><th scope='row'>方波条纹</th><td>+4.25</td><td>17/24</td><td>+6.44</td><td>18/24</td></tr><tr><th scope='row'>三角波条纹</th><td>+17.39</td><td>24/24</td><td>+16.51</td><td>22/24</td></tr><tr><th scope='row'>局部条纹</th><td>-0.18</td><td>2/24</td><td>-0.47</td><td>0/24</td></tr><tr><th scope='row'>双源圆波</th><td>-0.12</td><td>1/24</td><td>-0.25</td><td>0/24</td></tr><tr><th scope='row'>弯曲条纹</th><td>+2.31</td><td>22/24</td><td>+0.67</td><td>14/24</td></tr></tbody></table>
 <p>若先将亮度限制在 0–255 并取整，幅度 43 的单频平均增益降至 18.46 dB。采样函数取 Sa(t) = sin(t)/t，采样混叠只模拟超出奈奎斯特频率的单一正弦折叠成的条纹。无干扰时，24 幅素材中有 1 幅彩色织物被误处理。请查看“抑制分量”，核对是否误删真实纹理。</p></details></div><div class="inset">
@@ -2126,7 +2146,7 @@ async function binaryAsset(name,signal){
       const script=document.createElement('script');
       script.src='./'+name+'.js';
       script.onload=()=>{script.remove();resolve()};
-      script.onerror=()=>{script.remove();reject(Error(isSample?'样图加载失败，请重试。':'模型文件加载失败，请重试或打开离线版。'))};
+      script.onerror=()=>{script.remove();reject(Error(isSample?'样图加载失败，请重试。':'模型文件加载失败，请重试或打开完整的本地副本。'))};
       document.head.append(script);
     }).finally(()=>loading.delete(name)));
     await loading.get(name);
@@ -2678,7 +2698,27 @@ function range(parent, title, value, min, max, step, change) {
 function mount(root, execute, sourceNames, options = {}) {
   const $ = id => root.querySelector('#' + id);
   const demo=new URLSearchParams(globalThis.location?.search);
-  let cfg = demo.get('demo')==='notch'?
+  const experiment={
+    sine:['古建筑叠加单频条纹。观察屋檐是否保留，再检查下方“抑制分量”中是否仅剩条纹。',0],
+    ellipse:['保持图像、幅度和陷波参数不变，只改变波形。椭圆波方向随位置变化，能量不再集中于一对窄峰。',5],
+    fabric:['织物图没有添加干扰。如果抑制分量中出现布纹，说明算法把真实纹理误当成干扰。',null],
+    four:['模拟四帧交织，关闭第五帧、标定修正和残差网络。记录结果，再点“仅加第五帧”。'],
+    fixed:['只增加第五帧，保持固定标定，关闭残差网络。与四帧基线比较，检查新增曝光的独立作用。'],
+    five:['沿用相同的四帧输入，加入第五帧并启用标定与残差修正。差值反映整套处理的作用，不能全部归因于多一帧。']
+  };
+  function caseSettings(key){
+    const [,wave]=experiment[key];
+    if(wave===undefined){
+      const enabled=Number(key==='five');
+      return settings({mode:'five',source:'china',seed:201,layers:[{type:'gaussian',value:25}],
+        useFifth:Number(key!=='four'),adapt:enabled,learn:enabled});
+    }
+    return settings({method:'notch',source:wave===null?'hdnew4':'china',residual:0,
+      pattern:wave??0,layers:wave===null?[]:[{type:'periodic',value:43}]});
+  }
+  const requested=demo.get('case');
+  let activeCase=Object.hasOwn(experiment,requested)?requested:demo.get('demo')==='study'?'sine':'';
+  let cfg = activeCase?caseSettings(activeCase):demo.get('demo')==='notch'?
     settings({method:'notch',mode:'single',source:'kod23',pattern:Math.max(0,Array.from($('pattern').options).findIndex(o=>o.value===demo.get('wave'))),layers:[{type:'periodic',value:43}],residual:0}):settings(),
     file = null,
     delay,
@@ -2693,6 +2733,44 @@ function mount(root, execute, sourceNames, options = {}) {
   const methods=Array.from($('methods').querySelectorAll('button'));
   let colored=true, refItem, activeTray, currentStage, lastPreview=0;
   const records=new Map();
+  const caseScores=new Map();
+  function showCase(key){
+    activeCase=key;
+    for(const b of $('cases').children)b.setAttribute('aria-pressed',String(b.dataset.case===key));
+    $('caseGuide').textContent=key?experiment[key][0]:'选择一项实验，使用固定的素材和参数重新计算。';
+    $('caseResult').textContent='';
+  }
+  if(activeCase){$('study').open=true;showCase(activeCase)}
+  for(const b of $('cases').children)b.onclick=()=>{
+    const key=b.dataset.case;
+    $('pl35').open=false;
+    initFrequency();
+    $('seed').value='201';
+    if(!colored)$('color').click();
+    $('zoom').value=1;zoom();
+    change(caseSettings(key),true,key);
+  };
+  function showResult(s){
+    if(!activeCase||s.status!=='ready')return;
+    const z=s.steps.at(-1),score=z.score.psnr;
+    const multiframe=experiment[activeCase][1]===undefined;
+    let result;
+    if(multiframe){
+      caseScores.set(activeCase,score);
+      result='本次复原 PSNR 为 '+score.toFixed(3)+' dB。';
+      for(const [key,name] of [['four','四帧基线'],['fixed','仅加第五帧']]){
+        if(activeCase===key||!caseScores.has(key)||activeCase==='four')continue;
+        const delta=score-caseScores.get(key);
+        result+=' 相对“'+name+'”变化 '+(delta>0?'+':'')+delta.toFixed(3)+' dB。';
+      }
+    }else if(activeCase==='fabric'){
+      result='检出 '+z.diagnostic.count+' 对峰。与无干扰原图的亮度差 RMS 为 '+z.diagnostic.rms.toFixed(2)+'，越接近零越好。';
+    }else{
+      const delta=score-s.input.score.psnr;
+      result='检出 '+z.diagnostic.count+' 对峰，PSNR 变化 '+(delta>0?'+':'')+delta.toFixed(2)+' dB。';
+    }
+    $('caseResult').textContent=result;
+  }
   let lastInputKey='',fileSerial=0,lastLogId=-1,startedAt=0;
   let pendingPhoto=0,cameraFile=null;
   const modeLabel={single:'单图处理',five:'连续光学场',legacy:'7.0 采样回放'};
@@ -2729,11 +2807,11 @@ function mount(root, execute, sourceNames, options = {}) {
     if(s.id!==lastLogId||(!o.layers.length&&o.mode==='single'))return;
     lastLogId=-1;
     const {jump,near}=seam8(s.ref,z.x,s.w,s.h);
-    const name=o.method==='phase'?names.phase+(o.mode!=='single'?(o.useFifth?' · 5 帧':' · 4 帧'):' · 单图')+(o.nonlocal?' + BM3D':'')+(z.desc?.includes('网络已启用')?' + MLP':'')+' · '+o.phase+'%':o.method==='notch'?(o.layers.some(l=>l.type==='periodic')?$('pattern').options[o.pattern].text+' · ':'')+['自动陷波','邻域拟合','定点投影'][o.notchMode]+(z.diagnostic?.post?' + BM3D':'')+(!z.diagnostic?.changed?' · 未改动':''):names[o.method];
+    const name=activeCase==='fixed'?'五帧固定标定':activeCase==='four'?'四帧基线':activeCase==='five'?'五帧完整方案':o.method==='phase'?names.phase+(o.mode!=='single'?(o.useFifth?' · 5 帧':' · 4 帧'):' · 单图')+(o.nonlocal?' + BM3D':'')+(z.desc?.includes('网络已启用')?' + MLP':'')+' · '+o.phase+'%':o.method==='notch'?(o.layers.some(l=>l.type==='periodic')?$('pattern').options[o.pattern].text+' · ':'')+['自动陷波','邻域拟合','定点投影'][o.notchMode]+(z.diagnostic?.post?' + BM3D':'')+(!z.diagnostic?.changed?' · 未改动':''):names[o.method];
     records.set(JSON.stringify(o),{name,input:s.input.score.psnr.toFixed(3),psnr:z.score.psnr.toFixed(3),ssim:z.score.ssim.toFixed(5),jump:jump.toFixed(3),near:near.toFixed(3),seconds:((performance.now()-startedAt)/1000).toFixed(2),cfg:JSON.stringify(o)});
     drawLog();
   }
-  $('clearData').onclick=()=>{records.clear();drawLog()};
+  $('clearData').onclick=()=>{records.clear();caseScores.clear();$('caseResult').textContent='';drawLog()};
   $('downloadData').onclick=()=>{
     const table=[['算法','输入 PSNR','输出 PSNR','SSIM','网格误差','邻近误差','秒','参数 JSON'],...Array.from(records.values(),Object.values)];
     const csv=table.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n');
@@ -2751,7 +2829,7 @@ function mount(root, execute, sourceNames, options = {}) {
   for(const el of methods) el.onclick=()=>{
     const method=el.dataset.m;
     if(method===cfg.method && state.get().status==='ready')return;
-    update(cfg.mode==='five'&&method!=='phase'?{method,mode:'single'}:{method});
+    update({method});
   };
   $('abort').onclick=()=>$('stop').click();
   function openBox(d){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')}
@@ -3031,7 +3109,7 @@ const hdUpdate=(()=>{
  function finish(){
   const multi=src.value==='multi',dots=model.value==='E33';
   let tip=isNative()?'上传原文件 '+fmt(raw.W,raw.H)+(raw.crop?'，居中裁切为 4∶3。':'，保留完整画面。')+(raw.down?'已高质量缩小到目标尺寸。':'')+'跳过上方加噪与修复，按原文件颜色导出。':
-   multi?'首张按文件名确定。建议同曝光、同构图连拍 4 张静止场景，允许轻微平移。合并后不再重复去模糊。连拍长边最多保留 2048 像素，请保持相机稳定。':
+   multi?'按文件名排序，配准不可靠时保留首帧。建议同曝光、同构图连拍 4 张静止场景，允许轻微平移。合并后不再重复去模糊。连拍长边最多保留 2048 像素，请保持相机稳定。':
    src.value==='repair'?'对当前观测图执行 RGB 椒盐修复，极小黑白细节也可能被消除。':
    src.value==='result'?'使用三图对比最后一步的修复图，沿用上方尺寸与彩色或灰度选择。':'使用三图对比中的原图，跳过加噪与修复。';
   if(isNative()&&model.value==='E40')tip+=' 自动调整细节强度。';
@@ -3246,6 +3324,7 @@ const hdUpdate=(()=>{
   function render(s) {
     hdUpdate(s);
     log8(s);
+    showResult(s);
     const busy = s.status === 'running';
     if (busy && clock === null) {
       const start = performance.now();
@@ -3263,7 +3342,7 @@ const hdUpdate=(()=>{
     $('photos').dataset.pair=String(pair);
     $('compareTitle').textContent=pair?'清晰度对比':'三图对比';
     $('saveTrio').hidden=$('seeNoisy').hidden=$('record').hidden=pair;
-    if(pair)$('notchNote').hidden=true;
+    if(pair&&cfg.method!=='notch')$('notchNote').hidden=true;
     $('saveResult').disabled=$('saveTrio').disabled=s.status!=='ready';
     if(!busy && !s.input)lastPreview=0;
     $('state').parentElement.dataset.state = s.status;
@@ -3287,7 +3366,7 @@ const hdUpdate=(()=>{
     $('stageTitle').textContent=s.output?.title||'';
     score('stageMetric',s.output);
     if(pair){
-      $('rightMetric').textContent=s.steps.length?'2048 × 1536 · '+names[cfg.method]:'';
+      $('rightMetric').textContent=s.steps.length?s.w+' × '+s.h+' · '+names[cfg.method]:'';
       $('stageMetric').textContent='';
     }
     $('originalMetric').textContent=s.cfg?[s.cfg.width+' × '+s.cfg.width*.75,s.input&&s.cfg.width>s.native?'插值放大':pair?'原图预览':'参考基准'].join(' · '):'参考基准';
@@ -3339,6 +3418,7 @@ const hdUpdate=(()=>{
     pause();
     if (readSeed() === null || !readFrequency()) state.clear();
     if (!validateSeed()) return;
+    if(activeCase&&JSON.stringify(cfg)!==JSON.stringify(caseSettings(activeCase)))showCase('');
     const job = state.begin(cfg);
     if(!job.signal.throwIfAborted)job.signal.throwIfAborted=()=>{if(job.signal.aborted)throw new Error('已停止')};
     job.partial=(x,n)=>{
@@ -3362,7 +3442,8 @@ const hdUpdate=(()=>{
       job.fail(e);
     }
   }
-  function change(next, rebuild = true) {
+  function change(next, rebuild = true, key = '') {
+    if(key||activeCase)showCase(key);
     clearTimeout(delay);
     pause();
     state.clear();
@@ -3589,6 +3670,7 @@ const hdUpdate=(()=>{
     if(!colored)$('color').click();
     zoom();
     initFrequency();
+    caseScores.clear();
     const defaults = settings();
     $('seed').value = String(defaults.seed);
     change(defaults);
