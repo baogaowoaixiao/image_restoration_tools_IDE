@@ -2,7 +2,26 @@
 
 [打开工具箱](https://baogaowoaixiao.github.io/image_restoration_tools_IDE/) · [开始成果演示](https://baogaowoaixiao.github.io/image_restoration_tools_IDE/?demo=study)
 
-课程工程项目。工具箱在浏览器本地处理图像，提供窗函数、Haar 小波、BM3D、Restormer、PhaseLab 和频域陷波。日常模式默认以 2048 × 1536 计算、无模拟噪声，保存对比区修复图会保留 4∶3 裁切。要保留照片原比例，请使用「高清导出」中的「上传原文件」。输出像素数不代表恢复了同等数量的真实细节。
+课程工程项目。工具箱在浏览器本地处理图像，提供窗函数、Haar 小波、BM3D、Restormer、PhaseLab、频域陷波和四路等权融合。日常模式默认以 2048 × 1536 计算、无模拟噪声，保存对比区修复图会保留 4∶3 裁切。要保留照片原比例，请使用「高清导出」中的「上传原文件」。输出像素数不代表恢复了同等数量的真实细节。
+
+## 第七种算法 · 四路等权融合
+
+[打开四路融合示例](https://baogaowoaixiao.github.io/image_restoration_tools_IDE/?demo=fusion) 使用 512 × 384 的雪地赤狐和模拟高斯噪声。上传照片时会取消模拟噪声，保留当前四路融合选项。在「算法参数」可选 512、1024 或 2048 像素宽度。切换方法比较时沿用同一计算尺寸。对比区始终裁切为 4∶3。
+
+| 处理过程 | 单路输出 | 融合权重 |
+| --- | --- | --- |
+| 原版学生 | TM-BSN 的 SIDD 蒸馏学生 | 25% |
+| 混合噪声 | 第八轮风险版 | 25% |
+| 手机噪声 | 第九轮风险版 | 25% |
+| 三方向 | 第九轮方向、亮度、色彩校正 | 25% |
+
+四路共用冻结学生，每个 256 × 256 图块计算原始、四次扰动和三次翻转的响应。校正器用 51 维特征，每个校正版本取三个训练种子的平均权重。RGB 结果先用浮点数等权平均再截断到 8 位。边界不齐时反射填充，推理后裁回原尺寸，分块边界可能出现接缝。网页的模拟噪声在亮度上叠加，输入按对比区的 RGB 图像转换，PSNR 和 SSIM 仍比较亮度。普通照片没有干净参考图，不能从与输入的差异推断真实增益。
+
+模型在浏览器的独立线程运行，支持停止。大图耗时较长，建议先试算。首次需要下载运行库、项目的 ONNX 校正器和 [TM-BSN 作者的 NBSN_SIDD.pth](https://github.com/parkjun210/TM-BSN/blob/efde5a84e3ffa70258d4a1f460c581e2cc94d4ee/ckpt/NBSN_SIDD.pth)。学生参数从固定版本的 jsDelivr 或 GitHub 获取，校验 SHA-256 后在本地组装，不上传照片，也不执行 Python 反序列化。无法联网时可在「算法参数 → 手动加载学生权重」导入该文件。本站不再分发学生参数。
+
+- [Park 等，TM-BSN 论文](https://arxiv.org/abs/2604.04484) · [上游实现](https://github.com/parkjun210/TM-BSN) · [SIDD](https://abdokamel.github.io/sidd/) · [BSDS500](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html)
+- 本项目的三路校正采用配对参考图训练。研究原型，不能保证每张照片都有改善。保存当前修复图可得到融合结果，高清导出需将来源设为「当前修复图」。
+- 已有 Node、Chrome 和 Playwright 时，可执行 `node experiments/fusion.cjs /path/to/NBSN_SIDD.pth` 在本机检查四路预览、融合及导出。
 
 ## 做了什么
 

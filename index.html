@@ -360,7 +360,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 .sourcerow .upload svg{display:none}
 }
 @media(max-width:345px){.brand svg{display:none}.sourcerow h2{font-size:.77rem}}
-#methods{grid-template-columns:repeat(6,minmax(0,1fr))}
+#methods{grid-template-columns:repeat(7,minmax(0,1fr))}
 #methods button{min-width:0}
 #collection{display:flex;align-items:center;gap:6px;font:inherit;font-weight:inherit;border:0;padding:0;color:inherit;min-height:32px;background:none}
 #collection:after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid var(--a);border-width:0 1.6px 1.6px 0;margin:-3px 3px 0 2px}
@@ -377,8 +377,10 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 #gallery[data-grid=true]{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media(max-width:720px){
-#methods{grid-template-columns:repeat(3,minmax(0,1fr));padding:2px 3px}
-#methods button{flex-direction:row;height:40px;font-size:clamp(.75rem,3.6vw,.89rem);gap:5px}
+#methods{grid-template-columns:repeat(4,minmax(0,1fr));padding:2px 3px}
+#methods button[data-m="fusion"]{grid-column:span 2}
+#methods button svg,#methods button:first-child svg{display:none}
+#methods button{flex-direction:row;height:40px;font-size:clamp(.71rem,3.1vw,.89rem);gap:3px}
 #methods button svg,#methods button:first-child svg{width:16px;height:16px}
 #gallery[data-grid=true]{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 #gallery[data-grid=true] button:after{font-size:.66rem}
@@ -386,7 +388,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 }
 @media(max-width:360px){#methods button svg,#methods button:first-child svg{display:none}#collection .count{display:none}#gallery[data-grid=true]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:976px) and (max-width:1120px){#source{margin-left:0}}
-@media(min-width:721px) and (max-width:880px){#methods button svg,#methods button:first-child svg{display:none}}
+@media(min-width:721px) and (max-width:1000px){#methods button svg,#methods button:first-child svg{display:none}}
 #record{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
 #record summary{cursor:pointer;font-size:.9rem;color:#09695e;font-weight:650}
 #record .logwrap{overflow-x:auto}
@@ -397,6 +399,9 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 #patternBox{margin-top:10px}
 #params button{margin:5px 7px 4px 0;color:#006d60;font-size:.8rem;white-space:normal}
 #params small{display:block}
+#params details{margin-top:7px}#params summary{cursor:pointer;color:var(--a)}
+#params details a{display:inline-block;margin-block:5px;color:var(--a)}
+#params details input{display:block;max-width:100%}
 #params select{width:55%;font-size:.82rem}
 #notchNote{padding:10px 12px;background:#e9f6f1;color:#195c54;border-radius:8px;font-size:.86rem;margin-top:10px;overflow-wrap:anywhere}
 #quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);color:#155f57;font-size:.9rem}
@@ -506,7 +511,8 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <button data-m="phase"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>PhaseLab</button>
 <button data-m="fir"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M2 16c6 0 4-12 10-12s4 12 10 12"/></svg>窗函数</button><button data-m="wave"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12h4l3-8 5 16 3-12 3 4h4"/></svg>Haar 小波</button>
 <button data-m="bm" title="BM3D · 相似块协同去噪"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor"/></svg>BM3D</button>
-<button data-m="net"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17h12M5 15l6-9m2 0 6 9M12 11v6"/></svg>Restormer</button><button data-m="notch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 4-16 3 8h3M3 20h3m12 0h3"/></svg>频域陷波</button></div>
+<button data-m="net"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17h12M5 15l6-9m2 0 6 9M12 11v6"/></svg>Restormer</button><button data-m="notch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 4-16 3 8h3M3 20h3m12 0h3"/></svg>频域陷波</button>
+<button data-m="fusion" title="BlindIDF · 四路等权 RGB 去噪"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M3 3l6 6m12-6-6 6m6 12-6-6M3 21l6-6"/><circle cx="12" cy="12" r="4"/></svg>四路融合</button></div>
 <div id="quick" hidden>
 <label class="waveChoice">波纹实验<select id="waveTest"><option value="" disabled>选择波形</option></select></label><button id="pure">纯条纹实验</button><button id="mixed">双频 + 高斯</button><button id="asIs">不加噪，处理原图</button><button id="denoise"></button>
 <details id="waveResults"><summary>查看 14 种波纹的历史对照（256 × 192）</summary>
@@ -572,11 +578,12 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <section class="presets"><strong>快捷实验</strong><button id="demoBm">雪地赤狐 · BM3D</button><button id="building">古建筑 · 五帧模拟</button><button id="stripe">鹦鹉 · 周期条纹</button><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3"/></svg>图像仅在本机处理</span></section>
 </main>
 <dialog id="info"><div class="dialoghead"><h2>实验说明</h2><button aria-label="关闭" class="close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<h3>选择素材和算法</h3><p>点击「素材库」展开全部样图。点选缩略图或上传一张照片，修改参数后会自动处理。上传后默认按 2048 × 1536 复原，按图像噪声和边缘调整处理强度，不添加模拟噪声。对比区显示中央 4∶3 区域，保存修复图可得到 2048 × 1536 的 PNG。手机点击「拍照增强」并确认照片后，将自动生成全幅超分辨率的局部预览。高清导出默认保留原图比例。展开下方「超分辨率 · 高清导出」可直接使用上传原文件，固定导出 4 亿像素，可选居中裁切或保留原比例，也可改用当前修复图。标有 HD 的样图可提供 1440 × 1080 的原生细节。超过原始尺寸时会标明插值放大。新增照片为 AI 生成，星形和扫频测试图按预览尺寸绘制。高清导出耗时和内存占用较高。</p><h3>BM3D 去噪</h3><p>先用「雪地赤狐 · BM3D」试验高斯噪声。在处理过程中可对比相似块分组、硬阈值初估及维纳精修。快速与精细模式使用不同的搜索范围和分组上限。此版本在亮度通道使用 DCT 和 Hadamard 变换。</p>
+<h3>选择素材和算法</h3><p>点击「素材库」展开全部样图。点选缩略图或上传一张照片，修改参数后会自动处理。上传后默认按 2048 × 1536 复原，按图像噪声和边缘调整处理强度，不添加模拟噪声。对比区显示中央 4∶3 区域，保存修复图会按当前计算尺寸导出 PNG。手机点击「拍照增强」并确认照片后，将自动生成全幅超分辨率的局部预览。高清导出默认保留原图比例。展开下方「超分辨率 · 高清导出」可直接使用上传原文件，固定导出 4 亿像素，可选居中裁切或保留原比例，也可改用当前修复图。标有 HD 的样图可提供 1440 × 1080 的原生细节。超过原始尺寸时会标明插值放大。新增照片为 AI 生成，星形和扫频测试图按预览尺寸绘制。高清导出耗时和内存占用较高。</p><h3>BM3D 去噪</h3><p>先用「雪地赤狐 · BM3D」试验高斯噪声。在处理过程中可对比相似块分组、硬阈值初估及维纳精修。快速与精细模式使用不同的搜索范围和分组上限。此版本在亮度通道使用 DCT 和 Hadamard 变换。</p>
 <h3>查看结果</h3><p>放大后，在任意一张图上拖动可同步定位，点百分比复位。点击图片右下角的放大图标可单独查看。处理过程可逐步回放，普通模式对照原图与修复图，模拟加噪时另显示观测图。点击顶部「高清导出」进入高清设置，确认图像来源后点击「导出 4 亿像素 PNG」，「导出三图」会保存包含三张图和评分的对照图。</p>
+<h3>四路融合 · BlindIDF</h3><p>四路共用 TM-BSN 蒸馏学生。将原版、混合噪声版、手机噪声版和三方向版的 RGB 结果各取 25%，在截断前求平均。展开处理过程可逐路查看。每块需要多次推理，大图可先选 512 × 384 试算。首次运行从作者的公开仓库加载学生权重，图像留在本机。</p>
 <h3>同输入对照</h3><p>普通照片采用单图处理，默认不添加模拟噪声。五帧模拟实验使用模拟标定数据，实际连拍请在高清导出中选择连拍融合。对照表可导出参数和评分。</p>
 <h3>频域陷波</h3><p>选择「波纹实验」中的波形会切到单图处理，幅度设为 43，关闭 BM3D。可在噪声设置中调节幅度。自动模式寻找全局稳定的窄带峰。默认仅在模拟高斯噪声单独出现或与条纹叠加时加用 BM3D。可切换到「关闭 · 仅陷波」核对。上传照片后，请再选「频域陷波」。手动时先选中处理过程的输入频谱，再点击亮峰。规则纹理可能被误判。带宽会影响中心附近的频点。上传真实噪声图片时，选单图并移除模拟噪声。没有外部干净真值时，评分仅衡量相对上传图的改动。</p>
-<p>PSNR 和 SSIM 基于相对原图的亮度误差，通常越高越好。彩色预览沿用原图色度，算法只处理亮度。导出采用 8 位通道，超范围的值会截断。参考图和特征图不评分。</p>
+<p>PSNR 和 SSIM 基于相对原图的亮度误差，通常越高越好。四路融合处理 RGB 三通道，其他对比算法沿用原图色度并处理亮度。导出采用 8 位通道，超范围的值会截断。参考图和特征图不评分。</p>
 <small>image_restoration_toolbox · 本地计算</small></dialog>
 <dialog id="big"><div class="dialoghead"><h2 id="bigName">查看图片</h2><button aria-label="关闭" class="close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><img id="bigImage" alt="放大预览"><div id="largeControls"><button id="seeOriginal">原图</button><button id="seeNoisy">加噪图</button><button id="seeRestored">修复图</button><a id="saveImage" class="text"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存</a></div></dialog>
 </section><!--
@@ -2125,6 +2132,7 @@ async function png(g,W,H,handle=null){
  }
 }
 </script>
+<script src="./fusion.js"></script>
 <script id="lab-app">
 (async function startPhaseLab(){
 'use strict';
@@ -2178,7 +2186,7 @@ async function modelFile(name, signal, report) {
   }
   const response = await fetch(url,{signal}).catch(err=>{
     signal.throwIfAborted();
-    throw Error('无法下载 Restormer 资源 '+name+'.js，请检查网络或使用完整离线版。');
+    throw Error('无法下载运行资源 '+name+'.js，请检查网络或使用完整离线版。');
   });
   if (!response.ok) throw Error('模型文件读取失败 '+name+'，请重试');
   const reader = response.body.getReader();
@@ -2273,7 +2281,7 @@ function settings(patch = {}) {
     beta,
     phase
   } = cfg;
-  if(!['single','five','legacy'].includes(mode)||!['fir','wave','bm','net','phase','notch'].includes(method))throw Error('算法配置无效');
+  if(!['single','five','legacy'].includes(mode)||!['fir','wave','bm','net','phase','notch','fusion'].includes(method))throw Error('算法配置无效');
   for(const key of ['nonlocal','learn','adapt','useFifth'])checkInt(cfg[key],0,1);checkInt(cfg.residual,0,2);
   checkInt(cfg.pattern,0,13);checkInt(cfg.notchMode,0,2);checkInt(cfg.bandwidth,0,3);checkInt(cfg.maxPeaks,1,6);checkInt(cfg.sensitivity,4,18);
   if (![256, 512, 1024, 1440, 2048].includes(width) || typeof source !== 'string' || !source.trim()) throw Error('图源或尺寸无效');
@@ -2642,6 +2650,7 @@ const names = {
   bm:'BM3D', fir: '窗函数',
   wave: 'Haar 小波',
   net: 'Restormer',
+  fusion: '四路等权融合',
   notch: '频域陷波',
   phase: 'PhaseLab'
 };
@@ -2718,7 +2727,8 @@ function mount(root, execute, sourceNames, options = {}) {
   }
   const requested=demo.get('case');
   let activeCase=Object.hasOwn(experiment,requested)?requested:demo.get('demo')==='study'?'sine':'';
-  let cfg = activeCase?caseSettings(activeCase):demo.get('demo')==='notch'?
+  let cfg = activeCase?caseSettings(activeCase):demo.get('demo')==='fusion'?
+    settings({method:'fusion',width:512,source:'hdnew0',layers:[{type:'gaussian',value:15}]}):demo.get('demo')==='notch'?
     settings({method:'notch',mode:'single',source:'kod23',pattern:Math.max(0,Array.from($('pattern').options).findIndex(o=>o.value===demo.get('wave'))),layers:[{type:'periodic',value:43}],residual:0}):settings(),
     file = null,
     delay,
@@ -2796,7 +2806,10 @@ function mount(root, execute, sourceNames, options = {}) {
     if(s.status!=='ready'&&s.status!=='computed')return;
     const o=s.cfg,z=s.steps.at(-1);
     if(!z?.score)return;
-    if(o.method==='notch'||(o.method==='phase'&&(o.mode!=='single'||o.layers.length))){
+    if(o.method==='fusion'){
+      $('notchNote').textContent='四路各占 25% · 原版学生、混合噪声、手机噪声、三方向。在处理过程中可逐路查看。';
+      $('notchNote').hidden=false;
+    }else if(o.method==='notch'||(o.method==='phase'&&(o.mode!=='single'||o.layers.length))){
       const d=z.diagnostic;
       $('notchNote').dataset.unchanged=d&&!d.changed?'1':'0';
       $('notchNote').textContent=d?
@@ -2927,7 +2940,7 @@ function mount(root, execute, sourceNames, options = {}) {
 
   const getURL = (item, s) => {
     if (item.url) return item.url;
-    if (!urls.has(item)) urls.set(item, imageURL(item.x,s.w,s.h,colored && !item.map ? s.rgb:null,s.ref));
+    if (!urls.has(item)) urls.set(item, imageURL(item.x,s.w,s.h,colored && !item.map ? item.rgb||s.rgb:null,item.rgb?item.x:s.ref));
     return urls.get(item);
   };
   const pause = () => {
@@ -2948,8 +2961,8 @@ function mount(root, execute, sourceNames, options = {}) {
     const x=new Float64Array(w*h),ref=new Float64Array(w*h),rgb=colored&&!item.map&&s.rgb?new Uint8ClampedArray(3*w*h):null;
     for(let y=0;y<h;y++)for(let i=0;i<w;i++){
       const p=y*w+i,q=Math.floor((y+.5)*s.h/h)*s.w+Math.floor((i+.5)*s.w/w);
-      x[p]=item.x[q];ref[p]=s.ref[q];
-      if(rgb)for(let k=0;k<3;k++)rgb[3*p+k]=s.rgb[3*q+k];
+      x[p]=item.x[q];ref[p]=item.rgb?x[p]:s.ref[q];
+      if(rgb)for(let k=0;k<3;k++)rgb[3*p+k]=(item.rgb||s.rgb)[3*q+k];
     }
     const im=new Image();im.src=imageURL(x,w,h,rgb,ref);im.alt='';im.draggable=false;return im;
   }
@@ -3173,6 +3186,7 @@ const hdUpdate=(()=>{
    }
    return rgb
   }
+  if(!gray&&src.value==='result'&&snap.steps.at(-1)?.rgb)return snap.steps.at(-1).rgb.slice();
   const a=new Uint8ClampedArray(w*h*3),r=snap.ref,col=gray?null:snap.rgb;
   const y=src.value==='original'?r:src.value==='repair'?snap.input.x:snap.steps.at(-1).x;
   for(let i=0;i<y.length;i++)for(let j=3*i;j<3*i+3;j++)a[j]=col?col[j]+(y[i]-r[i]):y[i];
@@ -3342,7 +3356,7 @@ const hdUpdate=(()=>{
     $('photos').dataset.pair=String(pair);
     $('compareTitle').textContent=pair?'清晰度对比':'三图对比';
     $('saveTrio').hidden=$('seeNoisy').hidden=$('record').hidden=pair;
-    if(pair&&cfg.method!=='notch')$('notchNote').hidden=true;
+    if(pair&&!['notch','fusion'].includes(cfg.method))$('notchNote').hidden=true;
     $('saveResult').disabled=$('saveTrio').disabled=s.status!=='ready';
     if(!busy && !s.input)lastPreview=0;
     $('state').parentElement.dataset.state = s.status;
@@ -3543,9 +3557,19 @@ const hdUpdate=(()=>{
       const label = document.createElement('label'),
         el = document.createElement('select');
       choose(el, choices, cfg[name]);
-      el.onchange = () => update({
-        [name]: ['bmFine','local'].includes(name) ? el.value === 'true' : name === 'win' ? el.value : +el.value
-      });
+      el.onchange = () => {
+        if(name==='width'){
+          const width=+el.value;
+          if(Math.abs(cfg.kx)>=width/2||Math.abs(cfg.ky)>=width*3/8){
+            initFrequency();
+            update({width,kx:13,ky:7});
+          }else update({width});
+          return;
+        }
+        update({
+          [name]: ['bmFine','local'].includes(name) ? el.value === 'true' : name === 'win' ? el.value : +el.value
+        });
+      };
       label.append(title, el);
       p.append(label);
     }
@@ -3590,7 +3614,28 @@ const hdUpdate=(()=>{
       const tip=document.createElement('small');
       tip.textContent=(cfg.layers.some(l=>l.type==='periodic')?'白圈标出检出的共轭峰。圆波、椭圆波等频谱分散，可能保留原样。':'当前没有叠加条纹。未发现可靠峰时保留原图，随机噪声可开启残余去噪。')+' 选中「输入频谱」后点击亮峰，可切到邻域拟合。';
       p.append(tip);
-    } else if(cfg.method==='net')p.append('灰度盲去噪。首次运行需要下载模型。上传照片按 2048 × 1536 分块处理，计算时间较长。');
+    } else if(cfg.method==='fusion'){
+      select('计算尺寸','width',{512:'512 × 384 · 试算',1024:'1024 × 768',2048:'2048 × 1536 · 高清'});
+      const note=document.createElement('small');
+      note.textContent='四路各占 25%，在本机分块处理 RGB。首次需联网加载权重。若计算较慢，可先用试算尺寸。';
+      p.append(note);
+      const details=document.createElement('details');
+      details.innerHTML='<summary>手动加载学生权重</summary><small>联网失败时可导入作者发布的 NBSN_SIDD.pth。</small>';
+      const picker=document.createElement('input'), link=document.createElement('a');
+      picker.type='file';picker.accept='.pth';picker.setAttribute('aria-label','选择 NBSN_SIDD.pth');
+      link.href=window.phaseFusion?.download||'https://github.com/parkjun210/TM-BSN/tree/main/ckpt';
+      link.target='_blank';link.rel='noreferrer';link.textContent='获取原始权重';
+      picker.onchange=async()=>{
+        if(!picker.files.length)return;
+        try{
+          const selected=picker.files[0];
+          picker.value='';
+          await window.phaseFusion.importWeights(selected);
+          if(cfg.method==='fusion')change(cfg);
+        }catch(e){$('detail').textContent=e.message;}
+      };
+      details.append(link,picker);p.append(details);
+    } else if(cfg.method==='net')p.append('灰度盲去噪。首次运行需要下载模型。按当前尺寸分块处理，计算时间较长。');
     else{
       select('非局部先验','nonlocal',{0:'关',1:'BM3D'});
       if(cfg.mode!=='single'){
@@ -3632,7 +3677,7 @@ const hdUpdate=(()=>{
   function processPhoto(){
     initFrequency();
     $('seed').value=String(cfg.seed);
-    update({source:'upload',method:'phase',mode:'single',layers:[],pattern:0,
+    update({source:'upload',width:cfg.method==='fusion'?cfg.width:2048,method:cfg.method==='fusion'?'fusion':'phase',mode:'single',layers:[],pattern:0,
       kx:13,ky:7,notchMode:0,nonlocal:1,phase:55,bmSigma:0,bmFine:false});
   }
   $('source').onchange = e => {
@@ -5956,6 +6001,16 @@ function createExecutor({
 
     await checkpoint();
     switch (method) {
+      case 'fusion': {
+        if(!window.phaseFusion)throw Error('四路融合模块未加载，请刷新页面。');
+        const results=await window.phaseFusion.run({rgb,ref:x,y,w,h},{
+          signal,progress,preview:job.partial||(()=>{}),decode:decode64,mjs:ortWasmPath().mjs,
+          asset:name=>name==='mix.onnx'?binaryAsset(name,signal):modelFile(name,signal,()=>{})
+        });
+        check();
+        steps.push(...results);
+        break;
+      }
       case 'bm':
         steps.push(...await parts['05-methods/bm3d.mjs'].run(y,w,h,cfg,progress,checkpoint,job.partial||(()=>{})));
         break;
@@ -6083,7 +6138,7 @@ function foregroundExecutor(idleMs) {
     }
   }
   function execute(job,file) {
-    if (job.cfg.method!=='net') return run(job,file);
+    if (!['net','fusion'].includes(job.cfg.method)) return run(job,file);
     // Avoid two WASM inferences competing while the cancelled tile is unwinding.
     const result=serial.then(()=>run(job,file));
     serial=result.then(()=>{},()=>{});
