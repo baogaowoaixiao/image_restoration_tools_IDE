@@ -37,7 +37,10 @@ async function main(){
     await page.setViewportSize({width:375,height:812});
     await page.emulateMedia({colorScheme:'dark'});
     const menu = study.locator('nav select');
-    for(let i=0;i<8;i++){
+    assert.equal(await menu.locator('option').count(),7);
+    assert.equal(await study.locator('section').count(),7);
+    assert.match(await menu.locator('option').last().textContent(),/7 \/ 7\s+算法速查表/);
+    for(let i=0;i<7;i++){
       await menu.selectOption(String(i));
       const section = study.locator('section:visible');
       assert.equal(await section.count(),1);
@@ -49,6 +52,7 @@ async function main(){
       assert.ok(await section.locator('figcaption').evaluateAll(labels =>
         labels.every(el=>el.getBoundingClientRect().top >= el.previousElementSibling.getBoundingClientRect().bottom)));
     }
+    assert.ok(await study.locator('#s-next').isHidden());
     await menu.selectOption('4');
     await input('weight',50);
     assert.match(await text('#s-mix p'),/150\.0/);

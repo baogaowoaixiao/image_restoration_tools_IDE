@@ -7,7 +7,7 @@
   document.body.append(dialog);
 
   const chapters = ['退化模型与总览', '传统信号处理', '物理反演与频域', '深度学习复原',
-    '自监督与前沿探索', '评价指标', '算法速查表', '答辩讲解'];
+    '自监督与前沿探索', '评价指标', '算法速查表'];
   // One index for the route map, revision table.
   const topics = [
     ['fir', '窗函数 FIR', '像筛子一样过滤', '频率选择'],
@@ -43,7 +43,7 @@
     </div>
     <nav aria-label="讲解目录">
       ${chapters.map((name,i)=>jump(i, name)).join('')}
-      <select aria-label="选择讲解章节">${chapters.map((name,i)=>`<option value="${i}">${i+1} / 8　${name}</option>`).join('')}</select>
+      <select aria-label="选择讲解章节">${chapters.map((name,i)=>`<option value="${i}">${i+1} / ${chapters.length}　${name}</option>`).join('')}</select>
     </nav>
     <div class="pages">
     <section>
@@ -214,16 +214,6 @@
       <p>点名称回到讲解。带“用当前图片试试”的按钮会切换实验台方法，带 ↗ 的预设会另开标签页。其余内容用于理解原理。</p>
       <table><thead><tr><th>算法</th><th>通俗理解</th><th>核心规律</th></tr></thead>
       <tbody>${topics.map(([id,name,idea,rule])=>`<tr><th scope="row">${jump(id,name)}</th><td>${idea}</td><td>${rule}</td></tr>`).join('')}</tbody></table>
-    </section>
-    <section hidden>
-      <h3>如何讲清整张算法总览图？</h3>
-      <p>本项目从图像退化模型出发，研究如何区分真实图像信息与噪声。复原的难点在于，噪声和真实细节有时具有相同的频率特征。</p>
-      <p>从信号与系统课程中的窗函数 FIR 滤波出发，我们用频率选择实现基础去噪。但高频中也有边缘和发丝，所以又引入 Haar 小波分析局部变化，用 BM3D 寻找相似图块，让重复纹理相互印证。</p>
-      <p>当退化原因比较明确时，可以针对成因设计复原方法。维纳反卷积限制逆滤波的噪声放大，多帧物理反演核对不同观测，频域陷波则针对周期干扰。对照实验还要检查算法在什么情况下会误删真实纹理。</p>
-      <p>对于更复杂的退化场景，DRUNet、Restormer 等方法从数据中学习图像先验。生成式方法能补充视觉细节，真实性仍需核对。Mamba 和 ISF 是后续需要验证的方向。</p>
-      <p>评价时，PSNR 关注像素误差，SSIM 关注结构，LPIPS 关注感知特征。算法复杂度本身不能决定效果，退化模型、噪声分布、参数匹配和复原目标共同影响结果。</p>
-      <blockquote>从频率选择走向信息选择。除了知道要滤掉哪些频率，还要判断哪些信息来自噪声，哪些属于真实图像。</blockquote>
-      <div class="links">${jump(0,'回到算法总览图')}${jump(6,'复习算法速查表')}</div>
     </section>
     <div class="pager"><button id="s-prev"></button><button id="s-next"></button></div>
     </div>`;
