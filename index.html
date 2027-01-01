@@ -482,16 +482,6 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
  #context{max-width:100%;flex:1 0 100%}
  #saveResult{min-height:42px}
 }
-#study{padding:10px 20px;border-bottom:1px solid var(--line);color:#20454b}
-#study summary{cursor:pointer;font-size:.92rem;font-weight:650;color:#00675d}
-#study summary span{margin-left:10px;font-weight:400;color:var(--muted)}
-#cases{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
-#cases button{font-size:.86rem;min-height:36px}
-#cases [aria-pressed=true]{color:#fff;background:#006e62;border-color:#006e62}
-#study p{font-size:.88rem;line-height:1.6}
-#caseResult{font-weight:600;margin-top:5px}
-#study a{display:inline-block;color:#00675d;font-size:.83rem;margin-top:6px}
-@media(max-width:720px){#study{padding:10px 12px}#study summary span{display:none}#cases{display:grid;grid-template-columns:1fr 1fr}#cases button{padding:5px;min-height:42px}}
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300766a'/%3E%3Cg fill='none' stroke='white' stroke-width='2'%3E%3Ccircle cx='12' cy='16' r='8'/%3E%3Ccircle cx='20' cy='16' r='8'/%3E%3C/g%3E%3C/svg%3E"></head><body>
 <noscript>请允许浏览器执行 JavaScript，以便在本机处理图像。</noscript>
 <section class="lab">
@@ -507,16 +497,6 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <label class="upload camera"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>拍照增强<input id="camera" type="file" accept="image/*" capture="environment"></label></div>
 <div id="gallery" aria-label="图片素材"></div></section>
 <section class="panel compare">
-<details id="study">
-<summary>成果演示<span>同样的算法，哪些细节应该保留？</span></summary>
-<div id="cases" role="group" aria-label="对照实验">
-<button data-case="sine">单频条纹</button><button data-case="ellipse">椭圆波</button>
-<button data-case="fabric">无干扰织物</button><button data-case="four">四帧基线</button><button data-case="fixed">仅加第五帧</button><button data-case="five">五帧完整方案</button>
-</div>
-<p id="caseGuide">选择一项实验。前三项检验陷波的适用范围，后三项固定同一张古建筑和同一噪声种子，比较不同重建配置。</p>
-<p id="caseResult" role="status"></p>
-<a href="./experiments/notch-hd.csv" download>下载 72 组高清陷波实测数据（CSV）</a>
-</details>
 <div id="methods" aria-label="复原方法" role="group">
 <button data-m="phase" title="光学系统修复（OpticsLab）"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>光学系统修复<small>OpticsLab</small></span></button>
 <button data-m="fir"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M2 16c6 0 4-12 10-12s4 12 10 12"/></svg>窗函数</button><button data-m="wave"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12h4l3-8 5 16 3-12 3 4h4"/></svg>Haar 小波</button>
@@ -526,7 +506,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <div id="quick" hidden>
 <label class="waveChoice">波纹实验<select id="waveTest"><option value="" disabled>选择波形</option></select></label><button id="pure">纯条纹实验</button><button id="mixed">双频 + 高斯</button><button id="asIs">不加噪，处理原图</button><button id="denoise"></button>
 <details id="waveResults"><summary>查看 14 种波纹的历史对照（256 × 192）</summary>
-<p>历史实验使用 24 幅内置素材，浮点亮度叠加、自动多频、仅陷波。当前 2048 × 1536 的复测见“成果演示”。增益为处理前后的亮度 PSNR 平均差（dB），改善数按差值大于零计。下表是固定测试结果，与当前图片的评分分开。</p>
+<p>历史实验使用 24 幅内置素材，浮点亮度叠加、自动多频、仅陷波。增益为处理前后的亮度 PSNR 平均差（dB），改善数按差值大于零计。下表是固定测试结果，与当前图片的评分分开。</p>
 <table><thead><tr><th scope="col">波形</th><th>幅度 43<br>增益</th><th>改善数</th><th>幅度 25<br>增益</th><th>改善数</th></tr></thead>
 <tbody><tr><th scope='row'>整数单频</th><td>+39.54</td><td>24/24</td><td>+34.00</td><td>23/24</td></tr><tr><th scope='row'>半格偏移</th><td>+39.59</td><td>24/24</td><td>+33.97</td><td>23/24</td></tr><tr><th scope='row'>双频交叉</th><td>+36.35</td><td>24/24</td><td>+30.14</td><td>24/24</td></tr><tr><th scope='row'>振幅变化</th><td>+11.44</td><td>23/24</td><td>+9.81</td><td>19/24</td></tr><tr><th scope='row'>同心圆波</th><td>-0.06</td><td>0/24</td><td>-0.15</td><td>0/24</td></tr><tr><th scope='row'>倾斜椭圆波</th><td>-0.07</td><td>0/24</td><td>-0.14</td><td>0/24</td></tr><tr><th scope='row'>采样函数 Sa</th><td>-0.25</td><td>0/24</td><td>-0.42</td><td>0/24</td></tr><tr><th scope='row'>采样混叠</th><td>+39.16</td><td>24/24</td><td>+34.61</td><td>24/24</td></tr><tr><th scope='row'>线性扫频</th><td>+0.09</td><td>18/24</td><td>-0.11</td><td>3/24</td></tr><tr><th scope='row'>方波条纹</th><td>+4.25</td><td>17/24</td><td>+6.44</td><td>18/24</td></tr><tr><th scope='row'>三角波条纹</th><td>+17.39</td><td>24/24</td><td>+16.51</td><td>22/24</td></tr><tr><th scope='row'>局部条纹</th><td>-0.18</td><td>2/24</td><td>-0.47</td><td>0/24</td></tr><tr><th scope='row'>双源圆波</th><td>-0.12</td><td>1/24</td><td>-0.25</td><td>0/24</td></tr><tr><th scope='row'>弯曲条纹</th><td>+2.31</td><td>22/24</td><td>+0.67</td><td>14/24</td></tr></tbody></table>
 <p>若先将亮度限制在 0–255 并取整，幅度 43 的单频平均增益降至 18.46 dB。采样函数取 Sa(t) = sin(t)/t，采样混叠只模拟超出奈奎斯特频率的单一正弦折叠成的条纹。无干扰时，24 幅素材中有 1 幅彩色织物被误处理。请查看“抑制分量”，核对是否误删真实纹理。</p></details></div><div class="inset">
@@ -2721,16 +2701,9 @@ function range(parent, title, value, min, max, step, change) {
 function mount(root, execute, sourceNames, options = {}) {
   const $ = id => root.querySelector('#' + id);
   const demo=new URLSearchParams(globalThis.location?.search);
-  const experiment={
-    sine:['古建筑叠加单频条纹。观察屋檐是否保留，再检查下方“抑制分量”中是否仅剩条纹。',0],
-    ellipse:['保持图像、幅度和陷波参数不变，只改变波形。椭圆波方向随位置变化，能量不再集中于一对窄峰。',5],
-    fabric:['织物图没有添加干扰。如果抑制分量中出现布纹，说明算法把真实纹理误当成干扰。',null],
-    four:['模拟四帧交织，关闭第五帧、标定修正和残差网络。记录结果，再点“仅加第五帧”。'],
-    fixed:['只增加第五帧，保持固定标定，关闭残差网络。与四帧基线比较，检查新增曝光的独立作用。'],
-    five:['沿用相同的四帧输入，加入第五帧并启用标定与残差修正。差值反映整套处理的作用，不能全部归因于多一帧。']
-  };
+  const experiment={sine:0,ellipse:5,fabric:null,four:undefined,fixed:undefined,five:undefined};
   function caseSettings(key){
-    const [,wave]=experiment[key];
+    const wave=experiment[key];
     if(wave===undefined){
       const enabled=Number(key==='five');
       return settings({mode:'five',source:'china',seed:201,layers:[{type:'gaussian',value:25}],
@@ -2740,7 +2713,7 @@ function mount(root, execute, sourceNames, options = {}) {
       pattern:wave??0,layers:wave===null?[]:[{type:'periodic',value:43}]});
   }
   const requested=demo.get('case');
-  let activeCase=Object.hasOwn(experiment,requested)?requested:demo.get('demo')==='study'?'sine':'';
+  let activeCase=Object.hasOwn(experiment,requested)?requested:'';
   const exampleNoise=()=>[{type:'gaussian',value:15}];
   const initial=()=>settings({layers:exampleNoise()});
   let cfg = activeCase?caseSettings(activeCase):demo.get('demo')==='fusion'?
@@ -2759,44 +2732,6 @@ function mount(root, execute, sourceNames, options = {}) {
   const methods=Array.from($('methods').querySelectorAll('button'));
   let colored=true, refItem, activeTray, currentStage, lastPreview=0;
   const records=new Map();
-  const caseScores=new Map();
-  function showCase(key){
-    activeCase=key;
-    for(const b of $('cases').children)b.setAttribute('aria-pressed',String(b.dataset.case===key));
-    $('caseGuide').textContent=key?experiment[key][0]:'选择一项实验，使用固定的素材和参数重新计算。';
-    $('caseResult').textContent='';
-  }
-  if(activeCase){$('study').open=true;showCase(activeCase)}
-  for(const b of $('cases').children)b.onclick=()=>{
-    const key=b.dataset.case;
-    $('pl35').open=false;
-    initFrequency();
-    $('seed').value='201';
-    if(!colored)$('color').click();
-    $('zoom').value=1;zoom();
-    change(caseSettings(key),true,key);
-  };
-  function showResult(s){
-    if(!activeCase||s.status!=='ready')return;
-    const z=s.steps.at(-1),score=z.score.psnr;
-    const multiframe=experiment[activeCase][1]===undefined;
-    let result;
-    if(multiframe){
-      caseScores.set(activeCase,score);
-      result='本次复原 PSNR 为 '+score.toFixed(3)+' dB。';
-      for(const [key,name] of [['four','四帧基线'],['fixed','仅加第五帧']]){
-        if(activeCase===key||!caseScores.has(key)||activeCase==='four')continue;
-        const delta=score-caseScores.get(key);
-        result+=' 相对“'+name+'”变化 '+(delta>0?'+':'')+delta.toFixed(3)+' dB。';
-      }
-    }else if(activeCase==='fabric'){
-      result='检出 '+z.diagnostic.count+' 对峰。与无干扰原图的亮度差 RMS 为 '+z.diagnostic.rms.toFixed(2)+'，越接近零越好。';
-    }else{
-      const delta=score-s.input.score.psnr;
-      result='检出 '+z.diagnostic.count+' 对峰，PSNR 变化 '+(delta>0?'+':'')+delta.toFixed(2)+' dB。';
-    }
-    $('caseResult').textContent=result;
-  }
   let lastInputKey='',fileSerial=0,lastLogId=-1,startedAt=0;
   let pendingPhoto=0,cameraFile=null;
   const modeLabel={single:'单图处理',five:'连续光学场',legacy:'7.0 采样回放'};
@@ -2840,7 +2775,7 @@ function mount(root, execute, sourceNames, options = {}) {
     records.set(JSON.stringify(o),{name,input:s.input.score.psnr.toFixed(3),psnr:z.score.psnr.toFixed(3),ssim:z.score.ssim.toFixed(5),mae:z.score.mae.toFixed(4),gmae:z.score.gmae.toFixed(4),jump:jump.toFixed(3),near:near.toFixed(3),seconds:((performance.now()-startedAt)/1000).toFixed(2),cfg:JSON.stringify(o)});
     drawLog();
   }
-  $('clearData').onclick=()=>{records.clear();caseScores.clear();$('caseResult').textContent='';drawLog()};
+  $('clearData').onclick=()=>{records.clear();drawLog()};
   $('downloadData').onclick=()=>{
     const table=[['算法','输入 PSNR','输出 PSNR','SSIM','MAE','GMAE','网格误差','邻近误差','秒','参数 JSON'],...Array.from(records.values(),Object.values)];
     const csv=table.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n');
@@ -3372,7 +3307,6 @@ const hdUpdate=(()=>{
   function render(s) {
     hdUpdate(s);
     log8(s);
-    showResult(s);
     const busy = s.status === 'running';
     if (busy && clock === null) {
       const start = performance.now();
@@ -3469,7 +3403,7 @@ const hdUpdate=(()=>{
     pause();
     if (readSeed() === null || !readFrequency()) state.clear();
     if (!validateSeed()) return;
-    if(activeCase&&JSON.stringify(cfg)!==JSON.stringify(caseSettings(activeCase)))showCase('');
+    if(activeCase&&JSON.stringify(cfg)!==JSON.stringify(caseSettings(activeCase)))activeCase='';
     const job = state.begin(cfg);
     if(!job.signal.throwIfAborted)job.signal.throwIfAborted=()=>{if(job.signal.aborted)throw new Error('已停止')};
     job.partial=(x,n)=>{
@@ -3493,8 +3427,8 @@ const hdUpdate=(()=>{
       job.fail(e);
     }
   }
-  function change(next, rebuild = true, key = '') {
-    if(key||activeCase)showCase(key);
+  function change(next, rebuild = true) {
+    activeCase='';
     clearTimeout(delay);
     pause();
     state.clear();
@@ -3753,7 +3687,6 @@ const hdUpdate=(()=>{
     if(!colored)$('color').click();
     zoom();
     initFrequency();
-    caseScores.clear();
     const defaults = initial();
     $('seed').value = String(defaults.seed);
     change(defaults);

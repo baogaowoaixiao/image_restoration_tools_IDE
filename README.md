@@ -1,6 +1,6 @@
 # OpticsLab 图像复原工具箱
 
-[打开工具箱](https://baogaowoaixiao.github.io/image_restoration_tools_IDE/) · [开始成果演示](https://baogaowoaixiao.github.io/image_restoration_tools_IDE/?demo=study)
+[打开工具箱](https://baogaowoaixiao.github.io/image_restoration_tools_IDE/)
 
 课程工程项目。工具箱在浏览器本地处理图像，提供窗函数、Haar 小波、BM3D、Restormer、光学系统修复（OpticsLab）、频域陷波和改进版 TM-BSN。首页样图默认使用 2048 × 1536 和模拟高斯噪声（σ=15），上传照片默认不添加模拟噪声。保存对比区复原图会保留 4∶3 裁切。要保留照片原比例，请使用「高清导出」中的「上传原文件」。输出像素数不代表恢复了同等数量的真实细节。
 
