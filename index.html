@@ -360,7 +360,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 .sourcerow .upload svg{display:none}
 }
 @media(max-width:345px){.brand svg{display:none}.sourcerow h2{font-size:.77rem}}
-#methods{grid-template-columns:1.35fr repeat(5,minmax(0,1fr)) 1.5fr}
+#methods{grid-template-columns:1.3fr repeat(5,minmax(0,1fr)) 1.1fr 1.1fr}
 #methods button span{line-height:1.3}
 #methods button span small{display:block;font-size:.73rem;font-weight:500;color:inherit;background:none;letter-spacing:.02em;line-height:1.35;margin-top:2px;padding:0}
 #methods button[data-m="fusion"] span{white-space:nowrap}
@@ -381,7 +381,6 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 }
 @media(max-width:720px){
 #methods{grid-template-columns:repeat(4,minmax(0,1fr));padding:2px 3px}
-#methods button[data-m="fusion"]{grid-column:span 2}
 #methods button svg,#methods button:first-child svg{display:none}
 #methods button{flex-direction:row;height:48px;font-size:clamp(.71rem,3.1vw,.89rem);gap:3px}
 #methods button span small{font-size:.68rem}
@@ -484,7 +483,7 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 }
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300766a'/%3E%3Cg fill='none' stroke='white' stroke-width='2'%3E%3Ccircle cx='12' cy='16' r='8'/%3E%3Ccircle cx='20' cy='16' r='8'/%3E%3C/g%3E%3C/svg%3E"></head><body>
 <link rel="stylesheet" href="./study/guide.css">
-<script defer src="./study/guide.js?v=2"></script>
+<script defer src="./study/guide.js?v=3"></script>
 <noscript>请允许浏览器执行 JavaScript，以便在本机处理图像。</noscript>
 <section class="lab">
 <header><div class="wrap bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#08776b"/><g fill="none" stroke-width="2.5"><circle cx="15.5" cy="20" r="10" stroke="white"/><circle cx="24.5" cy="20" r="10" stroke="#9df7c5"/></g></svg>image_restoration_toolbox<span>图像复原</span></div>
@@ -505,7 +504,8 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <button data-m="fir"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M2 16c6 0 4-12 10-12s4 12 10 12"/></svg>窗函数</button><button data-m="wave"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12h4l3-8 5 16 3-12 3 4h4"/></svg>Haar 小波</button>
 <button data-m="bm" title="BM3D · 相似块协同去噪"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor"/></svg>BM3D</button>
 <button data-m="net"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17h12M5 15l6-9m2 0 6 9M12 11v6"/></svg>Restormer</button><button data-m="notch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 4-16 3 8h3M3 20h3m12 0h3"/></svg>频域陷波</button>
-<button data-m="fusion" title="改进版 TM-BSN · 彩色去噪"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M3 3l6 6m12-6-6 6m6 12-6-6M3 21l6-6"/><circle cx="12" cy="12" r="4"/></svg><span>改进版 TM-BSN<small>彩色去噪</small></span></button></div>
+<button data-m="teacher" title="原版 TM-BSN 教师网络 · SIDD"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Z M12 2v5 M22 12h-5 M12 22v-5 M2 12h5"/><circle cx="12" cy="12" r="2"/></svg><span>TM-BSN<small>原版教师</small></span></button>
+<button data-m="fusion" title="改进版 TM-BSN · 彩色去噪"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M3 3l6 6m12-6-6 6m6 12-6-6M3 21l6-6"/><circle cx="12" cy="12" r="4"/></svg><span>TM-BSN<small>学生融合</small></span></button></div>
 <div id="quick" hidden>
 <label class="waveChoice">波纹实验<select id="waveTest"><option value="" disabled>选择波形</option></select></label><button id="pure">纯条纹实验</button><button id="mixed">双频 + 高斯</button><button id="asIs">不加噪，处理原图</button><button id="denoise"></button>
 <details id="waveResults"><summary>查看 14 种波纹的历史对照（256 × 192）</summary>
@@ -575,10 +575,11 @@ figure figcaption{left:6px;top:6px;font-size:.765rem;padding:3px 8px}
 <h3>选择素材和算法</h3><p>点击「素材库」展开全部样图。点选缩略图或上传一张照片，修改参数后会自动处理。上传后默认按 2048 × 1536 复原，按图像噪声和边缘调整处理强度，不添加模拟噪声。对比区显示中央 4∶3 区域，保存复原图会按当前计算尺寸导出 PNG。手机点击「拍照增强」并确认照片后，将自动生成全幅超分辨率的局部预览。高清导出默认保留原图比例。展开下方「超分辨率 · 高清导出」可直接使用上传原文件，固定导出 4 亿像素，可选居中裁切或保留原比例，也可改用当前复原图。标有 HD 的样图可提供 1440 × 1080 的原生细节。超过原始尺寸时会标明插值放大。新增照片为 AI 生成，星形和扫频测试图按预览尺寸绘制。高清导出耗时和内存占用较高。</p><h3>BM3D 去噪</h3><p>先用「雪地赤狐 · BM3D」试验高斯噪声。在处理过程中可对比相似块分组、硬阈值初估及维纳精修。快速与精细模式使用不同的搜索范围和分组上限。此版本在亮度通道使用 DCT 和 Hadamard 变换。</p>
 <h3>查看结果</h3><p>放大后，在任意一张图上拖动可同步定位，点百分比复位。点击图片右下角的放大图标可单独查看。处理过程可逐步回放，对比区始终显示原图、加噪图与复原图。未添加模拟噪声时，中图与原图相同。点击顶部「高清导出」进入高清设置，确认图像来源后点击「导出 4 亿像素 PNG」，「导出三图」会保存包含三张图和评分的对照图。</p>
 <h3>光学系统修复（OpticsLab）</h3><p>单图模式根据噪声与边缘调整修复强度。多帧模拟中，使用不同采样相位重建图像。</p>
-<h3>改进版 TM-BSN · 彩色去噪</h3><p>以 TM-BSN 蒸馏学生为基础。将原版、混合噪声版、手机噪声版和三方向版的 RGB 结果各取 25%，在截断前求平均。展开处理过程可逐路查看。每块需要多次推理，大图可先选 512 × 384 试算。首次运行从作者的公开仓库加载学生权重，图像留在本机。</p>
+<h3>TM-BSN · 原版教师</h3><p>使用作者的 TMBSN_SIDD.pth。四个方向共用三角掩膜卷积网络，盲区参数 h=2，每个 256 × 256 图块反射填充 16 像素。原版教师直接输出 RGB，不调用蒸馏学生或校正器。真实相机噪声与模拟高斯噪声的表现可能不同。图块边缘可能有接缝。</p>
+<h3>改进版 TM-BSN · 学生融合</h3><p>以 TM-BSN 蒸馏学生为基础。将原版、混合噪声版、手机噪声版和三方向版的 RGB 结果各取 25%，在截断前求平均。展开处理过程可逐路查看。每块需要多次推理，大图可先选 512 × 384 试算。首次运行从作者的公开仓库加载学生权重，图像留在本机。</p>
 <h3>同输入对照</h3><p>内置首页示例默认叠加高斯噪声，上传照片默认不叠加模拟噪声。五帧模拟实验使用模拟标定数据，实际连拍请在高清导出中选择连拍融合。对照表可导出参数和评分。</p>
 <h3>频域陷波</h3><p>选择「波纹实验」中的波形会切到单图处理，幅度设为 43，关闭 BM3D。可在噪声设置中调节幅度。自动模式寻找全局稳定的窄带峰。默认仅在模拟高斯噪声单独出现或与条纹叠加时加用 BM3D。可切换到「关闭 · 仅陷波」核对。上传照片后，请再选「频域陷波」。手动时先选中处理过程的输入频谱，再点击亮峰。规则纹理可能被误判。带宽会影响中心附近的频点。上传真实噪声图片时，选单图并移除模拟噪声。没有外部干净真值时，评分仅衡量相对上传图的改动。</p>
-<p>PSNR 表示峰值信噪比，SSIM 表示结构相似性。MAE 为亮度平均绝对误差，GMAE 为横纵相邻亮度差相对原图的平均绝对误差，反映边缘和纹理的变化。四项均以左图为参考，亮度范围为 0–255。输入相同时 PSNR 为 ∞，SSIM 为 1。没有干净参考的照片只能评价改动大小。改进版 TM-BSN 处理 RGB 三通道，其他对比算法沿用原图色度并处理亮度。导出采用 8 位通道，超范围的值会截断。参考图和特征图不评分。</p>
+<p>PSNR 表示峰值信噪比，SSIM 表示结构相似性。MAE 为亮度平均绝对误差，GMAE 为横纵相邻亮度差相对原图的平均绝对误差，反映边缘和纹理的变化。四项均以左图为参考，亮度范围为 0–255。输入相同时 PSNR 为 ∞，SSIM 为 1。没有干净参考的照片只能评价改动大小。两种 TM-BSN 均处理 RGB 三通道，其他对比算法沿用原图色度并处理亮度。导出采用 8 位通道，超范围的值会截断。参考图和特征图不评分。</p>
 <small>image_restoration_toolbox · 本地计算</small></dialog>
 <dialog id="big"><div class="dialoghead"><h2 id="bigName">查看图片</h2><button aria-label="关闭" class="close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><img id="bigImage" alt="放大预览"><div id="largeControls"><button id="seeOriginal">原图</button><button id="seeNoisy">加噪图</button><button id="seeRestored">复原图</button><a id="saveImage" class="text"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存</a></div></dialog>
 </section><!--
@@ -2127,7 +2128,7 @@ async function png(g,W,H,handle=null){
  }
 }
 </script>
-<script src="./fusion.js?v=3"></script>
+<script src="./fusion.js?v=4"></script>
 <script id="lab-app">
 (async function startOpticsLab(){
 'use strict';
@@ -2276,7 +2277,7 @@ function settings(patch = {}) {
     beta,
     phase
   } = cfg;
-  if(!['single','five','legacy'].includes(mode)||!['fir','wave','bm','net','phase','notch','fusion'].includes(method))throw Error('算法配置无效');
+  if(!['single','five','legacy'].includes(mode)||!['fir','wave','bm','net','phase','notch','fusion','teacher'].includes(method))throw Error('算法配置无效');
   for(const key of ['nonlocal','learn','adapt','useFifth'])checkInt(cfg[key],0,1);checkInt(cfg.residual,0,2);
   checkInt(cfg.pattern,0,13);checkInt(cfg.notchMode,0,2);checkInt(cfg.bandwidth,0,3);checkInt(cfg.maxPeaks,1,6);checkInt(cfg.sensitivity,4,18);
   if (![256, 512, 1024, 1440, 2048].includes(width) || typeof source !== 'string' || !source.trim()) throw Error('图源或尺寸无效');
@@ -2653,6 +2654,7 @@ const names = {
   wave: 'Haar 小波',
   net: 'Restormer',
   fusion: '改进版 TM-BSN',
+  teacher: 'TM-BSN 教师',
   notch: '频域陷波',
   phase: '光学系统修复（OpticsLab）'
 };
@@ -2719,8 +2721,8 @@ function mount(root, execute, sourceNames, options = {}) {
   let activeCase=Object.hasOwn(experiment,requested)?requested:'';
   const exampleNoise=()=>[{type:'gaussian',value:15}];
   const initial=()=>settings({layers:exampleNoise()});
-  let cfg = activeCase?caseSettings(activeCase):demo.get('demo')==='fusion'?
-    settings({method:'fusion',width:512,source:'hdnew0',layers:[{type:'gaussian',value:15}]}):demo.get('demo')==='notch'?
+  let cfg = activeCase?caseSettings(activeCase):['fusion','teacher'].includes(demo.get('demo'))?
+    settings({method:demo.get('demo'),width:512,source:'hdnew0',layers:[{type:'gaussian',value:15}]}):demo.get('demo')==='notch'?
     settings({method:'notch',mode:'single',source:'kod23',pattern:Math.max(0,Array.from($('pattern').options).findIndex(o=>o.value===demo.get('wave'))),layers:[{type:'periodic',value:43}],residual:0}):initial(),
     file = null,
     delay,
@@ -2760,7 +2762,10 @@ function mount(root, execute, sourceNames, options = {}) {
     if(s.status!=='ready'&&s.status!=='computed')return;
     const o=s.cfg,z=s.steps.at(-1);
     if(!z?.score)return;
-    if(o.method==='fusion'){
+    if(o.method==='teacher'){
+      $('notchNote').textContent='原版 TM-BSN 教师网络 · 只使用 SIDD 教师权重。与学生融合版比较时，请保留同一图源、尺寸和噪声。';
+      $('notchNote').hidden=false;
+    }else if(o.method==='fusion'){
       $('notchNote').textContent='改进版 TM-BSN 对彩色图像去噪。可在「处理过程」中比较各版本的结果。';
       $('notchNote').hidden=false;
     }else if(o.method==='notch'||(o.method==='phase'&&(o.mode!=='single'||o.layers.length))){
@@ -3589,24 +3594,26 @@ const hdUpdate=(()=>{
       const tip=document.createElement('small');
       tip.textContent=(cfg.layers.some(l=>l.type==='periodic')?'白圈标出检出的共轭峰。圆波、椭圆波等频谱分散，可能保留原样。':'当前没有叠加条纹。未发现可靠峰时保留原图，随机噪声可开启残余去噪。')+' 选中「输入频谱」后点击亮峰，可切到邻域拟合。';
       p.append(tip);
-    } else if(cfg.method==='fusion'){
+    } else if(cfg.method==='fusion'||cfg.method==='teacher'){
+      const method=cfg.method, isTeacher=method==='teacher';
+      const filename=isTeacher?'TMBSN_SIDD.pth':'NBSN_SIDD.pth';
       select('计算尺寸','width',{512:'512 × 384 · 试算',1024:'1024 × 768',2048:'2048 × 1536 · 高清'});
       const note=document.createElement('small');
-      note.textContent='改进版 TM-BSN 在本机分块处理彩色照片。首次需联网加载权重，建议先用试算尺寸。';
+      note.textContent=isTeacher?'原版教师网络 · h=2，反射填充 16 像素。首次下载约 10 MB 权重，大图耗时较长，建议先试算。':'改进版 TM-BSN 在本机分块处理彩色照片。首次需联网加载权重，建议先用试算尺寸。';
       p.append(note);
       const details=document.createElement('details');
-      details.innerHTML='<summary>手动加载学生权重</summary><small>联网失败时可导入作者发布的 NBSN_SIDD.pth。</small>';
+      details.innerHTML='<summary>手动加载'+(isTeacher?'教师':'学生')+'权重</summary><small>联网失败时可导入作者发布的 '+filename+'。</small>';
       const picker=document.createElement('input'), link=document.createElement('a');
-      picker.type='file';picker.accept='.pth';picker.setAttribute('aria-label','选择 NBSN_SIDD.pth');
-      link.href=window.phaseFusion?.download||'https://github.com/parkjun210/TM-BSN/tree/main/ckpt';
+      picker.type='file';picker.accept='.pth';picker.setAttribute('aria-label','选择 '+filename);
+      link.href=(isTeacher?window.phaseFusion?.teacherDownload:window.phaseFusion?.download)||'https://github.com/parkjun210/TM-BSN/tree/main/ckpt';
       link.target='_blank';link.rel='noreferrer';link.textContent='获取原始权重';
       picker.onchange=async()=>{
         if(!picker.files.length)return;
         try{
           const selected=picker.files[0];
           picker.value='';
-          await window.phaseFusion.importWeights(selected);
-          if(cfg.method==='fusion')change(cfg);
+          await window.phaseFusion.importWeights(selected,isTeacher);
+          if(cfg.method===method)change(cfg);
         }catch(e){$('detail').textContent=e.message;}
       };
       details.append(link,picker);p.append(details);
@@ -3652,7 +3659,8 @@ const hdUpdate=(()=>{
   function processPhoto(){
     initFrequency();
     $('seed').value=String(cfg.seed);
-    update({source:'upload',width:cfg.method==='fusion'?cfg.width:2048,method:cfg.method==='fusion'?'fusion':'phase',mode:'single',layers:[],pattern:0,
+    const rgbModel=['fusion','teacher'].includes(cfg.method);
+    update({source:'upload',width:rgbModel?cfg.width:2048,method:rgbModel?cfg.method:'phase',mode:'single',layers:[],pattern:0,
       kx:13,ky:7,notchMode:0,nonlocal:1,phase:55,bmSigma:0,bmFine:false});
   }
   $('source').onchange = e => {
@@ -5975,12 +5983,13 @@ function createExecutor({
 
     await checkpoint();
     switch (method) {
+      case 'teacher':
       case 'fusion': {
-        if(!window.phaseFusion)throw Error('改进版 TM-BSN 模块未加载，请刷新页面。');
+        if(!window.phaseFusion)throw Error('TM-BSN 模块未加载，请刷新页面。');
         const results=await window.phaseFusion.run({rgb,ref:x,y,w,h},{
           signal,progress,preview:job.partial||(()=>{}),decode:decode64,mjs:ortWasmPath().mjs,
-          asset:name=>name==='mix.onnx'?binaryAsset(name,signal):modelFile(name,signal,()=>{})
-        });
+          asset:name=>name==='ort-wasm-simd-threaded.wasm'?modelFile(name,signal,()=>{}):binaryAsset(name,signal)
+        },method==='teacher');
         check();
         steps.push(...results);
         break;
@@ -6112,7 +6121,7 @@ function foregroundExecutor(idleMs) {
     }
   }
   function execute(job,file) {
-    if (!['net','fusion'].includes(job.cfg.method)) return run(job,file);
+    if (!['net','fusion','teacher'].includes(job.cfg.method)) return run(job,file);
     // Avoid two WASM inferences competing while the cancelled tile is unwinding.
     const result=serial.then(()=>run(job,file));
     serial=result.then(()=>{},()=>{});

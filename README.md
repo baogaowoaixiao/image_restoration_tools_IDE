@@ -2,7 +2,7 @@
 
 [打开工具箱](https://baogaowoaixiao.github.io/image_restoration_tools_IDE/)
 
-课程工程项目。工具箱在浏览器本地处理图像，提供窗函数、Haar 小波、BM3D、Restormer、光学系统修复（OpticsLab）、频域陷波和改进版 TM-BSN。首页样图默认使用 2048 × 1536 和模拟高斯噪声（σ=15），上传照片默认不添加模拟噪声。保存对比区复原图会保留 4∶3 裁切。要保留照片原比例，请使用「高清导出」中的「上传原文件」。输出像素数不代表恢复了同等数量的真实细节。
+课程工程项目。工具箱在浏览器本地处理图像，提供窗函数、Haar 小波、BM3D、Restormer、光学系统修复（OpticsLab）、频域陷波、TM-BSN 原版教师和学生融合版。首页样图默认使用 2048 × 1536 和模拟高斯噪声（σ=15），上传照片默认不添加模拟噪声。保存对比区复原图会保留 4∶3 裁切。要保留照片原比例，请使用「高清导出」中的「上传原文件」。输出像素数不代表恢复了同等数量的真实细节。
 
 ## 算法原理与通俗讲解
 
@@ -16,7 +16,27 @@
 
 四项指标以左图为参考，亮度范围 0–255。PSNR 和 SSIM 越高表示越接近原图。MAE 统计逐像素亮度差的绝对值均值。GMAE 统计水平、垂直相邻亮度差相对参考的绝对误差，按所有相邻像素对取平均，每对计一次。两种误差越低越好。未加噪输入与原图相同，PSNR 为 ∞，SSIM 为 1。无干净参考时，这些数值只能反映相对输入的改动。
 
-## 第七种算法 · 改进版 TM-BSN
+## TM-BSN 原版教师
+
+[打开教师示例](https://baogaowoaixiao.github.io/image_restoration_tools_IDE/?demo=teacher) 与学生融合示例使用同一张雪地赤狐，计算尺寸为 512 × 384，亮度模拟高斯噪声 σ=15，种子 201。选择「TM-BSN 原版教师」可直接比较。模型训练针对真实相机噪声，模拟高斯噪声下可能损失纹理，评分也可能下降。
+
+使用 [Park 等的官方实现](https://github.com/parkjun210/TM-BSN/tree/efde5a84e3ffa70258d4a1f460c581e2cc94d4ee) 和 [TMBSN_SIDD.pth](https://github.com/parkjun210/TM-BSN/blob/efde5a84e3ffa70258d4a1f460c581e2cc94d4ee/ckpt/TMBSN_SIDD.pth)，共 1,350,339 个可训练参数。浏览器首次下载约 10 MB 权重，也可在算法参数中导入原文件。经 SHA-256 核验后仅复制固定张量字节，不反序列化 Python 对象。仓库中的 teacher.json.js 仅保存计算图结构和参数偏移。
+
+沿用 [benchmark_sidd.py](https://github.com/parkjun210/TM-BSN/blob/efde5a84e3ffa70258d4a1f460c581e2cc94d4ee/benchmark_sidd.py) 的默认 h=2、pad=16。RGB 归一化到 0–1，按 256 × 256 分块，尾部不足一块时镜像补齐。每块额外反射填充 16 像素，按四个旋转方向依次运行共享的三角掩膜卷积，移位、逆旋转后按通道拼接，逐点输出 RGB。未使用学生网络、校正器或其他去噪方法。分块边界可能出现接缝。评价沿用工具箱亮度指标，不能直接与 SIDD 榜单分数比较。
+
+### 核对浏览器与 PyTorch 输出
+
+在仓库根目录运行。将作者仓库检出到相邻目录 TM-BSN，固定版本为 efde5a84e3ffa70258d4a1f460c581e2cc94d4ee。需要 Chrome、Playwright、Node.js，以及 Python 的 PyTorch、NumPy、Pillow。以下命令使用一个新的临时目录保存对照图。
+
+```sh
+mkdir teacher-check
+node experiments/teacher.cjs teacher-check ../TM-BSN/ckpt/TMBSN_SIDD.pth
+python experiments/check_teacher.py ../TM-BSN teacher-check/left.png teacher-check/right.png
+```
+
+验证程序用官方网络独立计算同一张加噪图。逐通道最大允许差 1 灰度级，平均绝对误差须小于 0.001。仅在重新生成计算图时需要运行 `python experiments/export_teacher.py ../TM-BSN`，生成环境为 PyTorch 2.8.0、ONNX 1.18.0。
+
+## TM-BSN 学生融合版
 
 [打开改进版 TM-BSN 示例](https://baogaowoaixiao.github.io/image_restoration_tools_IDE/?demo=fusion) 使用 512 × 384 的雪地赤狐和模拟高斯噪声。上传照片时会取消模拟噪声，保留当前改进版 TM-BSN 选项。在「算法参数」可选 512、1024 或 2048 像素宽度。切换方法比较时沿用同一计算尺寸。对比区始终裁切为 4∶3。
 

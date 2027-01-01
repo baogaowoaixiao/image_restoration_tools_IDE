@@ -18,7 +18,7 @@ async function main(){
     const input = (id,value) => study.locator('#s-'+id).fill(String(value));
     assert.equal(await study.locator('math').count(),20);
     assert.equal(await study.locator('tbody tr').count(),15);
-    assert.equal(await study.locator('a[target="_blank"]').count(),7);
+    assert.equal(await study.locator('a[target="_blank"]').count(),8);
     await study.locator('.routes [data-jump="haar"]').click();
     assert.match(await text('#s-haar'),/159\.81.*66\.47/);
     assert.match(await text('.pairs'),/126\.8\s+复原 B 99\.2/);

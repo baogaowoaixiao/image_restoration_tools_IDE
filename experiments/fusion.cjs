@@ -15,7 +15,7 @@ async function main() {
     await page.route('https://**/*', route=>route.abort());
     const url = pathToFileURL(path.resolve(__dirname,'..','index.html'));
     await page.goto(url.href+'?demo=fusion');
-    assert.equal(await page.locator('#methods button').count(),7);
+    assert.equal(await page.locator('#methods button').count(),8);
     await page.locator('#params input[type=file]').setInputFiles(weights);
     await page.waitForFunction(()=>document.querySelector('#state').parentElement.dataset.state==='ready',null,{timeout:180000});
     const titles = await page.locator('#steps button').allTextContents();
@@ -33,7 +33,7 @@ async function main() {
     const file = await (await download).path();
     assert.ok(fs.readFileSync(file).equals(Buffer.from(result.source.split(',')[1],'base64')));
     assert.deepEqual(errors,[]);
-    console.log('PASS: seven methods, offline student, four branches, 512 × 384 PNG');
+    console.log('PASS: eight methods, offline student, four branches, 512 × 384 PNG');
   } finally {
     await browser.close();
   }
