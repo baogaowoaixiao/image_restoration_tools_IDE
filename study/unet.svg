@@ -1,0 +1,19 @@
+<svg viewBox="0 0 300 88" font-family="sans-serif" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<style>svg{color:#314954}@media(prefers-color-scheme:dark){svg{color:#e0edee}}</style>
+<rect x="14" y="12" width="18" height="64" rx="3" fill="#548db8"/>
+<rect x="57" y="21" width="18" height="46" rx="3" fill="#548db8"/>
+<rect x="100" y="30" width="18" height="28" rx="3" fill="#548db8"/>
+<rect x="143" y="39" width="18" height="10" rx="3" fill="#8a77b4"/>
+<rect x="186" y="30" width="18" height="28" rx="3" fill="#59a99c"/>
+<rect x="229" y="21" width="18" height="46" rx="3" fill="#59a99c"/>
+<rect x="272" y="12" width="18" height="64" rx="3" fill="#59a99c"/>
+<path d="M32 44 H57" stroke="currentColor" opacity=".6"/>
+<path d="M75 44 H100" stroke="currentColor" opacity=".6"/>
+<path d="M118 44 H143" stroke="currentColor" opacity=".6"/>
+<path d="M161 44 H186" stroke="currentColor" opacity=".6"/>
+<path d="M204 44 H229" stroke="currentColor" opacity=".6"/>
+<path d="M247 44 H272" stroke="currentColor" opacity=".6"/>
+<path d="M23 12 V4 H281 V12" fill="none" stroke="#8494a4" stroke-dasharray="3 3"/>
+<path d="M66 21 V13 H238 V21" fill="none" stroke="#8494a4" stroke-dasharray="3 3"/>
+<path d="M109 30 V22 H195 V30" fill="none" stroke="#8494a4" stroke-dasharray="3 3"/>
+</svg>

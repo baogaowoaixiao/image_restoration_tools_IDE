@@ -1,0 +1,46 @@
+<svg viewBox="0 0 340 125" font-family="sans-serif" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<style>svg{color:#314954}@media(prefers-color-scheme:dark){svg{color:#e0edee}}</style>
+<g transform="translate(10,0)">
+<rect x="7" y="4" width="45" height="25" rx="4" fill="#94b6c7" opacity=".4"/>
+<text x="29" y="20" text-anchor="middle" font-size="11" fill="currentColor">v1</text>
+<path d="M29 29 V44" stroke="currentColor" opacity=".6"/>
+<rect y="44" width="59" height="32" rx="5" fill="#648cb6" opacity=".8"/>
+<text x="29" y="64" text-anchor="middle" font-size="11" fill="white">h1</text>
+<path d="M29 76 V92" stroke="currentColor" opacity=".6"/>
+<rect x="7" y="92" width="45" height="25" rx="4" fill="#59a99c" opacity=".4"/>
+<text x="29" y="108" text-anchor="middle" font-size="11" fill="currentColor">o1</text>
+<path d="M59 60 H86 l-5 -4 m5 4 l-5 4" stroke="#d78e43" stroke-width="1.5" fill="none"/>
+</g>
+<g transform="translate(96,0)">
+<rect x="7" y="4" width="45" height="25" rx="4" fill="#94b6c7" opacity=".4"/>
+<text x="29" y="20" text-anchor="middle" font-size="11" fill="currentColor">v2</text>
+<path d="M29 29 V44" stroke="currentColor" opacity=".6"/>
+<rect y="44" width="59" height="32" rx="5" fill="#648cb6" opacity=".8"/>
+<text x="29" y="64" text-anchor="middle" font-size="11" fill="white">h2</text>
+<path d="M29 76 V92" stroke="currentColor" opacity=".6"/>
+<rect x="7" y="92" width="45" height="25" rx="4" fill="#59a99c" opacity=".4"/>
+<text x="29" y="108" text-anchor="middle" font-size="11" fill="currentColor">o2</text>
+<path d="M59 60 H86 l-5 -4 m5 4 l-5 4" stroke="#d78e43" stroke-width="1.5" fill="none"/>
+</g>
+<g transform="translate(182,0)">
+<rect x="7" y="4" width="45" height="25" rx="4" fill="#94b6c7" opacity=".4"/>
+<text x="29" y="20" text-anchor="middle" font-size="11" fill="currentColor">v3</text>
+<path d="M29 29 V44" stroke="currentColor" opacity=".6"/>
+<rect y="44" width="59" height="32" rx="5" fill="#648cb6" opacity=".8"/>
+<text x="29" y="64" text-anchor="middle" font-size="11" fill="white">h3</text>
+<path d="M29 76 V92" stroke="currentColor" opacity=".6"/>
+<rect x="7" y="92" width="45" height="25" rx="4" fill="#59a99c" opacity=".4"/>
+<text x="29" y="108" text-anchor="middle" font-size="11" fill="currentColor">o3</text>
+<path d="M59 60 H86 l-5 -4 m5 4 l-5 4" stroke="#d78e43" stroke-width="1.5" fill="none"/>
+</g>
+<g transform="translate(268,0)">
+<rect x="7" y="4" width="45" height="25" rx="4" fill="#94b6c7" opacity=".4"/>
+<text x="29" y="20" text-anchor="middle" font-size="11" fill="currentColor">v4</text>
+<path d="M29 29 V44" stroke="currentColor" opacity=".6"/>
+<rect y="44" width="59" height="32" rx="5" fill="#648cb6" opacity=".8"/>
+<text x="29" y="64" text-anchor="middle" font-size="11" fill="white">h4</text>
+<path d="M29 76 V92" stroke="currentColor" opacity=".6"/>
+<rect x="7" y="92" width="45" height="25" rx="4" fill="#59a99c" opacity=".4"/>
+<text x="29" y="108" text-anchor="middle" font-size="11" fill="currentColor">o4</text>
+</g>
+</svg>
