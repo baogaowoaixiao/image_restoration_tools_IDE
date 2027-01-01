@@ -19,7 +19,7 @@ async function main() {
     await page.locator('#params input[type=file]').setInputFiles(weights);
     await page.waitForFunction(()=>document.querySelector('#state').parentElement.dataset.state==='ready',null,{timeout:180000});
     const titles = await page.locator('#steps button').allTextContents();
-    assert.deepEqual(titles.slice(-5),['原版学生','混合噪声','手机噪声','三方向','四路等权融合']);
+    assert.deepEqual(titles.slice(-5),['原版学生','混合噪声','手机噪声','三方向','改进版 TM-BSN']);
     const result = await page.evaluate(async()=>{
       const img = document.querySelector('#right img');
       await img.decode();
