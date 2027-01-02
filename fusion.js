@@ -73,7 +73,11 @@ window.phaseFusion = (() => {
   // Runs inside a dedicated worker. Termination also cancels an in-progress WASM inference.
   function workerMain() {
     const side=256, plane=side*side, stride=3*plane;
-    const reflect=(x,n)=>x<n?x:2*n-2-x;
+    function reflect(x,n){
+      if(n===1)return 0;
+      const i=x%(2*n-2);
+      return i<n?i:2*n-2-i;
+    }
     function view(x,index) {
       if (!index) return x;
       const data=new Float32Array(stride);
@@ -222,7 +226,46 @@ window.phaseFusion = (() => {
       worker.postMessage(data,[input.buffer,data.core.buffer,data.mix.buffer]);
     }).finally(()=>{worker.terminate();signal.removeEventListener('abort',abort)});
   }
-  async function run({rgb,ref,y,w,h},hooks,isTeacher=false) {
+  // Estimate unlabelled noise from the finest diagonal Haar coefficients.
+  function estimateNoise(y,w,h) {
+    const bins=new Uint32Array(511);
+    let count=0;
+    for(let r=1;r<h;r+=2)for(let c=1;c<w;c+=2){
+      const i=r*w+c;
+      bins[Math.round(Math.abs(y[i]-y[i-1]-y[i-w]+y[i-w-1]))]++;
+      count++;
+    }
+    let n=0;
+    for(let i=0;i<bins.length;i++)if((n+=bins[i])>=count/2)return i/1.349;
+  }
+
+  // Work on the stitched image, across inference tile boundaries. Only the
+  // observed pixels and the model prediction are available to this step.
+  function protect(input,y,model,w,h,sigma) {
+    const noise=Math.max(4,sigma??estimateNoise(y,w,h));
+    const rgb=new Uint8ClampedArray(input.length),x=new Float64Array(w*h);
+    const residual=Float32Array.from(y,(v,i)=>v-model.x[i]);
+    for(let r=0;r<h;r++)for(let c=0;c<w;c++){
+      const i=r*w+c;
+      let sum=0,sq=0,n=0;
+      for(let a=Math.max(0,r-2);a<=Math.min(h-1,r+2);a++){
+        for(let j=a*w+Math.max(0,c-2);j<=a*w+Math.min(w-1,c+2);j++){
+          const d=residual[j];
+          sum+=d;sq+=d*d;n++;
+        }
+      }
+      const mean=sum/n;
+      const variance=Math.max(0,sq/n-mean*mean);
+      const weight=Math.min(.95,Math.max(0,1-noise*noise/Math.max(variance,1)));
+      // Restore coherent bias and shrink random fluctuations in flat regions.
+      const shift=(1-weight)*mean;
+      for(let k=3*i;k<3*i+3;k++)rgb[k]=model.rgb[k]+weight*(input[k]-model.rgb[k])+shift;
+      x[i]=.299*rgb[3*i]+.587*rgb[3*i+1]+.114*rgb[3*i+2];
+    }
+    return {rgb,x,title:'细节保护',map:false,desc:'按每个像素周围 5 × 5 邻域估计被削弱的细节。纹理区可能保留部分噪声。'};
+  }
+
+  async function run({input,w,h},hooks,isTeacher=false) {
     const {signal,progress,asset,decode,mjs}=hooks;
     const name=isTeacher?'TM-BSN 教师':'改进版 TM-BSN';
     progress(name+' · 加载浏览器运行库和模型',.015);
@@ -237,15 +280,13 @@ window.phaseFusion = (() => {
     const mix=isTeacher?await assemble(weights,decode,graphs.head):
       await checked(metadata,'54c81bc972c69565b0723e2055c6411a7c1efac98ac053f81bb9665e745fd322');
     signal.throwIfAborted();
-    const input=new Uint8ClampedArray(w*h*3);
-    for(let i=0;i<y.length;i++)for(let c=0;c<3;c++)input[3*i+c]=rgb?rgb[3*i+c]+(y[i]-ref[i]):y[i];
     const threads=globalThis.crossOriginIsolated?Math.min(6,Math.max(1,Math.floor((navigator.hardwareConcurrency||2)/2))):1;
     progress(name+' · 初始化 '+threads+' 线程',.10);
-    const outputs=await runWorker({input,w,h,core,mix,wasm,mjs,threads,isTeacher},hooks);
+    const outputs=await runWorker({input:input.slice(),w,h,core,mix,wasm,mjs,threads,isTeacher},hooks);
     if(isTeacher)return [{...outputs[0],title:name,map:false,desc:'原版教师网络 · SIDD 权重 · 四方向三角掩膜 · h=2 · 反射填充 16 像素。'}];
     const titles=['原版学生','混合噪声','手机噪声','三方向','改进版 TM-BSN'];
     const notes=['TM-BSN 蒸馏学生的基础输出。','第八轮风险版，使用真实与模拟噪声训练。','第九轮风险版，使用手机实拍噪声训练。','第九轮三方向版，仅调整方向、低频亮度和色彩。','综合四个版本的彩色复原结果，各占 25%，输出为 8 位 RGB。评分按输出亮度计算。'];
     return outputs.map((o,i)=>({...o,title:titles[i],map:false,desc:notes[i]}));
   }
-  return {run,importWeights,download:student.sources[0],teacherDownload:teacher.sources[0]};
+  return {run,protect,importWeights,download:student.sources[0],teacherDownload:teacher.sources[0]};
 })();

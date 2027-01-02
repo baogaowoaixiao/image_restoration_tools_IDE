@@ -163,7 +163,8 @@
       <p>真实拍摄中很难得到完全对应的无噪照片。盲点网络遮住目标像素，根据周围信息预测它。如果中心噪声在给定信号后与可见噪声独立且均值为零，网络可以学习可预测的信号，却很难猜中随机噪声。</p>
       ${picture('blind','遮住中心像素，利用邻域估计亮度。图中的 120 仅为示例。')}
       <p>相机处理可能使邻近噪声相关。TM-BSN 用三角掩膜构造盲区，减少相关噪声泄漏。讲义的教师与学生示例中，TM-BSN 提供多路预测，IDF 学习复原。本站原版教师使用作者的 SIDD 教师权重，四个方向共享三角掩膜卷积。学生融合版另用配对参考图训练校正器，将原版学生、混合噪声、手机噪声和三方向校正四路等权融合。</p>
-      <div class="links">${example('demo=teacher','原版 TM-BSN 教师')}${example('demo=fusion','TM-BSN 学生融合')}</div>
+      <p>两种 TM-BSN 默认开启细节保护。在每个像素周围取 5 × 5 小区，比较输入和模型输出的差异。局部变化明显超过估计噪声时，保留更多输入纹理。关闭三图下方的「细节保护」可查看模型原始结果。</p>
+      <div class="links">${example('demo=teacher','TM-BSN 教师网络')}${example('demo=fusion','TM-BSN 学生融合')}</div>
       <p class="note">样例会在新标签页载入模型。首次运行需要联网获取权重，也可以在算法参数中手动导入。</p>
       <h3 id="semantic">语义分区怎样决定相信哪种结果？</h3>
       <div class="eq"><math display="block"><mrow><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math></div>

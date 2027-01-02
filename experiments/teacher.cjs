@@ -23,6 +23,9 @@ async function main() {
     }
     await page.waitForFunction(()=>['ready','failed'].includes(document.querySelector('#state').parentElement.dataset.state),null,{timeout:300000});
     assert.equal(await page.locator('#state').evaluate(el=>el.parentElement.dataset.state),'ready',await page.locator('#detail').textContent());
+    assert.equal(await page.locator('#steps button').last().textContent(),'细节保护');
+    await page.click('#protectDetail');
+    await page.waitForFunction(()=>document.querySelector('#state').parentElement.dataset.state==='ready');
     assert.equal(await page.locator('#steps button').last().textContent(),'TM-BSN 教师');
     assert.equal(await page.locator('#steps button').filter({hasText:'原版学生'}).count(),0);
     for(const side of ['left','right']){
